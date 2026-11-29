@@ -1,0 +1,29 @@
+<html><body style="margin:0;background:#fff"><div id="term" style="background:#1e1e1e;display:block">
+<div style="background:#3a3a3a;color:#ddd;font:13px Arial;padding:6px 12px">Terminal: ~/SQE_Assignment3 &nbsp;&gt;&nbsp; node selenium/run_all.js</div>
+<pre style="margin:0;padding:12px 14px;color:#e6e6e6;font:13px 'Liberation Mono',monospace;white-space:pre-wrap">$ node selenium/run_all.js
+[11/29/2026, 11:12:32 PM] Selenium run started on http://127.0.0.1:5000
+[11/29/2026, 11:12:33 PM] ===== Login tests started =====
+[11/29/2026, 11:12:33 PM] Screenshot saved: screenshots/TC-08_valid_login.png
+[11/29/2026, 11:12:33 PM] TC-08 =&gt; PASS | expected: Dashboard opens with "Welcome, demo_user" | actual: Dashboard opened, heading: Welcome, demo_user
+[11/29/2026, 11:12:34 PM] Screenshot saved: screenshots/TC-09_wrong_password.png
+[11/29/2026, 11:12:34 PM] TC-09 =&gt; PASS | expected: Stay on login page with "Invalid username or password" message | actual: Error shown: Invalid username or password (2 attempt(s) left)
+[11/29/2026, 11:12:34 PM] Screenshot saved: screenshots/TC-10_blank_fields.png
+[11/29/2026, 11:12:34 PM] TC-10 =&gt; PASS | expected: Message "Username and password are required" | actual: Error shown: Username and password are required
+[11/29/2026, 11:12:35 PM] Login tests finished: 3 passed, 0 failed
+[11/29/2026, 11:12:35 PM] ===== Add Task BVA tests started =====
+[11/29/2026, 11:12:36 PM] Screenshot saved: screenshots/TC-04_hours_0.png
+[11/29/2026, 11:12:36 PM] TC-04 =&gt; PASS | expected: Task not saved, error "Estimated hours must be between 1 and 40" | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:37 PM] Screenshot saved: screenshots/TC-05_hours_1.png
+[11/29/2026, 11:12:37 PM] TC-05 =&gt; PASS | expected: Task saved, "Task added successfully" shown | actual: Saved: Task added successfully
+[11/29/2026, 11:12:38 PM] Screenshot saved: screenshots/TC-06_hours_40.png
+[11/29/2026, 11:12:38 PM] TC-06 =&gt; FAIL | expected: Task saved, "Task added successfully" shown | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:38 PM] Screenshot saved: screenshots/TC-07_hours_41.png
+[11/29/2026, 11:12:38 PM] TC-07 =&gt; PASS | expected: Task not saved, error "Estimated hours must be between 1 and 40" | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:38 PM] Add Task BVA tests finished: 3 passed, 1 failed
+[11/29/2026, 11:12:39 PM] ===== Search (error guessing) tests started =====
+[11/29/2026, 11:12:40 PM] Screenshot saved: screenshots/TC-14_search_sql_injection.png
+[11/29/2026, 11:12:40 PM] TC-14 =&gt; PASS | expected: "No tasks found." and no server error | actual: No tasks found. (0 rows)
+[11/29/2026, 11:12:40 PM] Screenshot saved: screenshots/TC-15_search_percent.png
+[11/29/2026, 11:12:40 PM] TC-15 =&gt; FAIL | expected: Only 1 task shown: "Make 100% attendance sheet" | actual: 7 task(s) shown: Fix bug in web project | Submit DB lab task | Write SQE assignment report | Prepare for OS quiz | Make 100% attendance sheet | BVA hours 1 test | Read chapter 7 of SE book
+[11/29/2026, 11:12:40 PM] Search tests finished: 1 passed, 1 failed
+[11/29/2026, 11:12:40 PM] TOTAL: 9 test cases, 7 PASS, 2 FAIL</pre></div></body></html>

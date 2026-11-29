@@ -3,6 +3,9 @@
 **Course:** SE3002 Software Quality Engineering
 **Student:** Mehmood Khan | **Reg No:** 24P-3037 | **Section:** SE 5B
 
+**Repository:** https://github.com/moodi-mrt/SQE-Assignment3-TaskTrack
+**Report:** [report/SQE_Assignment3_Report_24P-3037.pdf](report/SQE_Assignment3_Report_24P-3037.pdf)
+
 TaskTrack is a small task manager web app for students (Node.js + Express + SQLite).
 I made it for this assignment and then tested it with black-box and white-box techniques,
 Selenium (JavaScript), Postman and JMeter.

@@ -1,0 +1,48 @@
+<html><body style="margin:0;background:#fff"><div id="term" style="background:#1e1e1e;display:block">
+<div style="background:#3a3a3a;color:#ddd;font:13px Arial;padding:6px 12px">Terminal: ~/SQE_Assignment3 &nbsp;&gt;&nbsp; npm run test:api (continued)</div>
+<pre style="margin:0;padding:12px 14px;color:#e6e6e6;font:13px 'Liberation Mono',monospace;white-space:pre-wrap">→ 06 - Update the task (PUT)
+  PUT http://127.0.0.1:5000/api/tasks/10 [200 OK, 346B, 6ms]
+  ✓  Status code is 200
+  ✓  Priority changed to High and hours to 8
+  ✓  Status changed to Done
+
+→ 07 - Create task with invalid hours (negative)
+  POST http://127.0.0.1:5000/api/tasks [400 Bad Request, 299B, 5ms]
+  ✓  Status code is 400
+  ✓  Validation error for hours
+
+→ 08 - Delete the task (DELETE)
+  DELETE http://127.0.0.1:5000/api/tasks/10 [200 OK, 269B, 11ms]
+  ✓  Status code is 200
+  ✓  Delete message returned
+
+→ 09 - Get deleted task (negative, expect 404)
+  GET http://127.0.0.1:5000/api/tasks/10 [404 Not Found, 268B, 5ms]
+  ✓  Status code is 404
+  ✓  Error says Task not found
+
+→ 10 - Get tasks without token (negative, expect 401)
+  GET http://127.0.0.1:5000/api/tasks [401 Unauthorized, 300B, 7ms]
+  ✓  Status code is 401
+  ✓  Unauthorized error message
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               26 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 441ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.49kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 3ms, max: 72ms, s.d.: 25ms] │
+└───────────────────────────────────────────────────────────────┘
+</pre></div></body></html>

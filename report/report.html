@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SQE Assignment 3 - Testing Report - Mehmood Khan 24P-3037</title>
+<style>
+  @page { size: A4; margin: 2cm 2cm 2cm 2cm; }
+  body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.45; color: #000; }
+  h1 { font-size: 17pt; color: #2F5496; margin: 0 0 8px; padding-bottom: 3px; border-bottom: 1.5px solid #2F5496; }
+  h2 { font-size: 14pt; color: #2F5496; margin: 18px 0 6px; }
+  h3 { font-size: 12.5pt; color: #1F3864; margin: 14px 0 4px; }
+  p { margin: 5px 0 8px; text-align: justify; }
+  ul, ol { margin: 4px 0 8px; }
+  li { margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 10.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #D9E2F3; font-weight: bold; }
+  td.c, th.c { text-align: center; }
+  table.small td:first-child { white-space: nowrap; }
+  .pass { color: #006100; font-weight: bold; }
+  .fail { color: #C00000; font-weight: bold; }
+  .fig { text-align: center; margin: 8px 0 14px; page-break-inside: avoid; }
+  .fig img { max-width: 100%; border: 1px solid #999; }
+  .fig img.nb { border: none; }
+  .cap { font-size: 10.5pt; font-style: italic; margin-top: 3px; text-align: center; }
+  pre { font-family: "Liberation Mono", Consolas, monospace; font-size: 9.5pt; background: #f3f3f3; border: 1px solid #bbb; padding: 7px 9px; white-space: pre-wrap; line-height: 1.3; page-break-inside: avoid; }
+  code { font-family: "Liberation Mono", Consolas, monospace; font-size: 10pt; }
+  .pb { page-break-before: always; }
+  .title-page { text-align: center; padding-top: 60px; }
+  .title-page .uni { font-size: 16pt; font-weight: bold; }
+  .title-page .course { font-size: 15pt; margin-top: 70px; }
+  .title-page .ass { font-size: 24pt; font-weight: bold; color: #2F5496; margin-top: 14px; }
+  .title-page .sub { font-size: 14pt; margin-top: 8px; }
+  .title-page table { width: 62%; margin: 90px auto 0; font-size: 13pt; }
+  .title-page td { border: none; padding: 6px 4px; }
+  .toc li { margin-bottom: 4px; }
+  .defect td:first-child { width: 24%; font-weight: bold; background: #f2f2f2; }
+  .small { font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= TITLE PAGE ======================= -->
+<div class="title-page">
+  <div class="uni">National University of Computer and Emerging Sciences</div>
+  <div style="font-size:13pt">FAST Peshawar Campus</div>
+  <div class="course">SE3002 - Software Quality Engineering</div>
+  <div class="ass">Assignment 3</div>
+  <div class="sub">Testing Report of "TaskTrack" (Student Task Manager Web App)</div>
+  <table>
+    <tr><td><b>Name:</b></td><td>Mehmood Khan</td></tr>
+    <tr><td><b>Registration No:</b></td><td>24P-3037</td></tr>
+    <tr><td><b>Section:</b></td><td>SE 5B</td></tr>
+    <tr><td><b>Submission Date:</b></td><td>29 November 2026</td></tr>
+  </table>
+</div>
+
+<!-- ======================= CONTENTS ======================= -->
+<div class="pb"></div>
+<h1>Table of Contents</h1>
+<ol class="toc">
+  <li>Introduction and Application Selection</li>
+  <li>Task 1: Test Scenarios and Black-Box Testing</li>
+  <li>Task 2: Basic White-Box Testing</li>
+  <li>Task 3: Test Execution and Defect Reporting</li>
+  <li>Task 4: Selenium Web Automation</li>
+  <li>Task 5: API Testing Using Postman</li>
+  <li>Task 6: Performance Testing Using JMeter</li>
+  <li>Task 7: Collaboration Using Git and GitHub</li>
+  <li>Task 8: Final Testing Summary</li>
+</ol>
+
+<h2>Submitted Files</h2>
+<table>
+  <tr><th>Deliverable</th><th>Location in repository</th></tr>
+  <tr><td>Testing Report (this PDF)</td><td><code>report/SQE_Assignment3_Report_24P-3037.pdf</code></td></tr>
+  <tr><td>Application source code</td><td><code>app/</code> (server.js, db.js, validators.js, views/)</td></tr>
+  <tr><td>White-box unit tests</td><td><code>app/test/summarizeTasks.test.js</code></td></tr>
+  <tr><td>Selenium scripts (JavaScript)</td><td><code>selenium/*.js</code>, logs in <code>selenium/logs/</code>, screenshots in <code>selenium/screenshots/</code></td></tr>
+  <tr><td>Postman collection + environment</td><td><code>postman/TaskTrack_API.postman_collection.json</code>, <code>postman/TaskTrack_Local.postman_environment.json</code>, results in <code>postman/results/</code></td></tr>
+  <tr><td>JMeter test plan + results</td><td><code>jmeter/TaskTrack_GET_Tasks_Load_Test.jmx</code>, <code>jmeter/results/</code> (.jtl files, HTML dashboards, comparison CSV)</td></tr>
+  <tr><td>README with setup and run steps</td><td><code>README.md</code></td></tr>
+</table>
+
+<!-- ======================= 1. INTRODUCTION ======================= -->
+<div class="pb"></div>
+<h1>1. Introduction and Application Selection</h1>
+<p>For this assignment I made a small web application called <b>TaskTrack</b>. It is a simple task manager for students where a user can create an account, log in and keep track of assignments, quizzes and other tasks. I developed it myself so that I have full access to the source code, which was needed for white-box testing, and so I can run load tests on it locally without any permission issues.</p>
+<p>The assignment recommended Python Flask but it was not compulsory. I used <b>Node.js with Express</b> because I am more comfortable with JavaScript and the Selenium part of the assignment is also in JavaScript, so the whole project uses one language. The database is SQLite (built into Node.js) and pages are made with EJS templates.</p>
+
+<h3>Features of TaskTrack</h3>
+<table>
+  <tr><th style="width:24%">Feature</th><th>Description / Business rules</th></tr>
+  <tr><td>User Registration</td><td>Username 4-15 characters (letters, digits, underscore only), valid email, password 8-20 characters with at least one digit and one uppercase letter, confirm password must match. Username and email must be unique.</td></tr>
+  <tr><td>Login / Logout</td><td>Login with username and password. After <b>3 wrong passwords in a row</b> the account gets locked. A successful login resets the counter. Dashboard cannot be opened without login.</td></tr>
+  <tr><td>Task CRUD</td><td>Add, edit, mark as done and delete tasks. Title 3-50 characters, priority Low/Medium/High, <b>estimated hours 1 to 40</b> (whole number), due date cannot be in the past.</td></tr>
+  <tr><td>Search</td><td>Search own tasks by title (partial match).</td></tr>
+  <tr><td>Dashboard summary</td><td>Shows count of Pending, Urgent (pending + High), Overdue and Done tasks.</td></tr>
+  <tr><td>REST API</td><td><code>POST /api/login</code> (returns token), <code>GET/POST /api/tasks</code>, <code>GET/PUT/DELETE /api/tasks/:id</code>. Token is sent as <code>Authorization: Bearer &lt;token&gt;</code>.</td></tr>
+</table>
+<p>Demo accounts are created when the database is reset (<code>npm run reset</code>): <b>demo_user / Demo@1234</b> (has 6 sample tasks) and <b>lock_test / Lock@1234</b> (used only for the account lock test).</p>
+
+<h3>Test Environment</h3>
+<table>
+  <tr><th style="width:30%">Item</th><th>Details</th></tr>
+  <tr><td>Operating System</td><td>Ubuntu 26.04.1 LTS (Linux kernel 7.0)</td></tr>
+  <tr><td>Hardware</td><td>Intel Core i9-9880H @ 2.30 GHz (8 cores / 16 threads), 16 GB RAM</td></tr>
+  <tr><td>Application</td><td>Node.js v26.13.1, Express 5.3.0, EJS 7.0.2, SQLite (node:sqlite), running at http://127.0.0.1:5000</td></tr>
+  <tr><td>Browser</td><td>Google Chrome 157 (headless mode for automation)</td></tr>
+  <tr><td>Selenium</td><td>selenium-webdriver 4.54.0 (JavaScript), ChromeDriver managed by Selenium Manager</td></tr>
+  <tr><td>API testing</td><td>Postman collection v2.1, executed with Newman 6.2.3 (Postman's command line runner)</td></tr>
+  <tr><td>Performance testing</td><td>Apache JMeter 5.6.3, OpenJDK 27, non-GUI mode</td></tr>
+  <tr><td>Unit tests</td><td>Node.js built-in test runner (<code>node --test</code>)</td></tr>
+</table>
+<p><b>Note:</b> The app, browser and JMeter were all running on the same laptop, so they share CPU and memory.</p>
+
+<div class="fig"><img src="images/TC-08_valid_login.png" style="width:88%"><div class="cap">Figure 1: TaskTrack dashboard after login (demo_user)</div></div>
+
+<!-- ======================= TASK 1 ======================= -->
+<div class="pb"></div>
+<h1>2. Task 1: Test Scenarios and Black-Box Testing</h1>
+
+<h2>2.1 Test Scenarios</h2>
+<table>
+  <tr><th style="width:9%">ID</th><th>Test Scenario</th><th style="width:16%">Feature</th><th style="width:22%">Technique</th></tr>
+  <tr><td>TS-01</td><td>Check that a new user can register only with valid username, email and password</td><td>Registration</td><td>Equivalence Partitioning</td></tr>
+  <tr><td>TS-02</td><td>Check the allowed range of "Estimated Hours" when adding a task</td><td>Add Task</td><td>Boundary Value Analysis</td></tr>
+  <tr><td>TS-03</td><td>Check login result for different combinations of username, password and account status</td><td>Login</td><td>Decision Table Testing</td></tr>
+  <tr><td>TS-04</td><td>Check that account is locked after 3 wrong passwords and that the fail counter resets after a successful login</td><td>Login / Account lock</td><td>State Transition Testing</td></tr>
+  <tr><td>TS-05</td><td>Check complete flow of a user managing a task from creation to deletion and logout</td><td>Task CRUD, Search, Logout</td><td>Scenario-Based Testing</td></tr>
+  <tr><td>TS-06</td><td>Check how the app handles unusual or bad input in search and task form</td><td>Search, Add Task</td><td>Error Guessing</td></tr>
+</table>
+
+<h3>Why these features were selected</h3>
+<ul>
+  <li><b>Registration (EP):</b> it has many input rules, so the inputs can be divided into clear valid and invalid classes. Testing one value from each class is enough instead of testing every possible username.</li>
+  <li><b>Estimated hours (BVA):</b> it is a numeric field with a fixed range 1-40. Developers usually make mistakes at the edges (using &lt; instead of &lt;=), so boundary testing fits best here.</li>
+  <li><b>Login (Decision Table):</b> the output depends on a combination of conditions (fields filled, user exists, account locked, password correct). A decision table makes sure every combination is covered.</li>
+  <li><b>Account lock (State Transition):</b> the system remembers previous failed attempts, so the same input (correct password) gives different output depending on the state. This is exactly what state transition testing is for.</li>
+  <li><b>Task workflow (Scenario-Based):</b> it is the main thing a real user does in this app, so it checks that the features work together end to end.</li>
+  <li><b>Search and task form (Error Guessing):</b> search boxes are a common place for bugs like SQL injection or special characters, so I used my experience to guess inputs that may break it.</li>
+</ul>
+
+<h2>2.2 Equivalence Partitioning (Registration)</h2>
+<p>The inputs of the registration form were divided into valid and invalid equivalence classes:</p>
+<table>
+  <tr><th>Input</th><th>Valid classes</th><th>Invalid classes</th></tr>
+  <tr><td>Username</td><td>V1: 4-15 chars, only letters / digits / _ (e.g. ali_khan01)</td><td>I1: less than 4 chars (ali)<br>I2: more than 15 chars (abcdefghijklmnop)<br>I3: contains special character (ali@khan)<br>I4: empty</td></tr>
+  <tr><td>Email</td><td>V2: valid format (ali.khan@example.com)</td><td>I5: no @ sign (alikhan.com)<br>I6: empty</td></tr>
+  <tr><td>Password</td><td>V3: 8-20 chars with digit and uppercase (Secure@123)</td><td>I7: less than 8 chars<br>I8: no digit / no uppercase<br>I9: more than 20 chars</td></tr>
+  <tr><td>Confirm password</td><td>V4: same as password</td><td>I10: different from password</td></tr>
+</table>
+<p><b>Derived test cases:</b> TC-01 takes one value from all valid classes (V1, V2, V3, V4). TC-02 and TC-03 each take one invalid class of username (I1 and I3) while keeping all other fields valid, so if an error appears we know exactly which class caused it.</p>
+
+<h2>2.3 Boundary Value Analysis (Estimated Hours, valid range 1-40)</h2>
+<table>
+  <tr><th>Boundary</th><th class="c">Min - 1</th><th class="c">Min</th><th class="c">Min + 1</th><th class="c">Max - 1</th><th class="c">Max</th><th class="c">Max + 1</th></tr>
+  <tr><td>Value</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td class="c">39</td><td class="c">40</td><td class="c">41</td></tr>
+  <tr><td>Expected</td><td class="c">Reject</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Reject</td></tr>
+  <tr><td>Test case</td><td class="c">TC-04</td><td class="c">TC-05</td><td class="c">-</td><td class="c">-</td><td class="c">TC-06</td><td class="c">TC-07</td></tr>
+</table>
+<p>I selected the four most important values (just outside and exactly on both boundaries) as test cases TC-04 to TC-07. Values 2 and 39 are inside the range and are expected to behave the same as 1 and 40.</p>
+
+<h2>2.4 Decision Table Testing (Login)</h2>
+<table>
+  <tr><th>Conditions / Actions</th><th class="c">R1</th><th class="c">R2</th><th class="c">R3</th><th class="c">R4</th><th class="c">R5</th></tr>
+  <tr><td>C1: Username and password both filled?</td><td class="c">Y</td><td class="c">Y</td><td class="c">Y</td><td class="c">Y</td><td class="c">N</td></tr>
+  <tr><td>C2: Username exists?</td><td class="c">Y</td><td class="c">Y</td><td class="c">Y</td><td class="c">N</td><td class="c">-</td></tr>
+  <tr><td>C3: Account locked?</td><td class="c">N</td><td class="c">N</td><td class="c">Y</td><td class="c">-</td><td class="c">-</td></tr>
+  <tr><td>C4: Password correct?</td><td class="c">Y</td><td class="c">N</td><td class="c">-</td><td class="c">-</td><td class="c">-</td></tr>
+  <tr><th colspan="6">Actions</th></tr>
+  <tr><td>A1: Open dashboard, reset fail counter</td><td class="c">X</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>A2: "Invalid username or password (n attempt(s) left)", counter + 1</td><td></td><td class="c">X</td><td></td><td></td><td></td></tr>
+  <tr><td>A3: "Account is locked after 3 failed attempts"</td><td></td><td></td><td class="c">X</td><td></td><td></td></tr>
+  <tr><td>A4: "Invalid username or password"</td><td></td><td></td><td></td><td class="c">X</td><td></td></tr>
+  <tr><td>A5: "Username and password are required"</td><td></td><td></td><td></td><td></td><td class="c">X</td></tr>
+  <tr><td><b>Test case</b></td><td class="c">TC-08</td><td class="c">TC-09</td><td class="c">TC-11</td><td class="c">TC-17</td><td class="c">TC-10</td></tr>
+</table>
+<p>"-" means the condition does not matter for that rule. Rules with C1 = N were merged into one rule (R5) because the app checks blank fields first. Every rule has one test case. R3 is covered by the 4th attempt of TC-11.</p>
+
+<h2>2.5 State Transition Testing (Account Lock)</h2>
+<div class="fig"><img src="images/state_diagram.png" class="nb" style="width:86%"><div class="cap">Figure 2: State transition diagram of login / account lock</div></div>
+<table>
+  <tr><th>Current State</th><th>Event</th><th>Next State</th><th>Output</th></tr>
+  <tr><td>S0 Logged out</td><td>Wrong password</td><td>S1</td><td>Invalid username or password (2 attempt(s) left)</td></tr>
+  <tr><td>S1 (1 fail)</td><td>Wrong password</td><td>S2</td><td>Invalid username or password (1 attempt(s) left)</td></tr>
+  <tr><td>S2 (2 fails)</td><td>Wrong password</td><td>S3</td><td>Account is locked after 3 failed attempts</td></tr>
+  <tr><td>S0 / S1 / S2</td><td>Correct password</td><td>S4</td><td>Dashboard opens, counter = 0</td></tr>
+  <tr><td>S3 Locked</td><td>Any password (even correct)</td><td>S3</td><td>Account is locked (invalid transition S3 to S4 must not happen)</td></tr>
+  <tr><td>S4 Logged in</td><td>Logout</td><td>S0</td><td>You have been logged out</td></tr>
+</table>
+<p><b>Derived test cases:</b> TC-11 covers the path S0 &rarr; S1 &rarr; S2 &rarr; S3 &rarr; S3 (correct password after lock is still rejected). TC-12 covers S0 &rarr; S1 &rarr; S4 (counter reset after a successful login). The S4 &rarr; S0 (logout) transition is covered inside TC-13 and TC-08.</p>
+
+<h2>2.6 Scenario-Based Testing (Task Workflow)</h2>
+<p><b>Scenario:</b> "A student logs in, adds a new task for JMeter slides, finds it with search, finishes it, deletes it and logs out."</p>
+<ol>
+  <li>Login as demo_user.</li>
+  <li>Click "+ Add Task", enter title "Prepare JMeter slides", priority High, hours 3, due date 4 days later, save.</li>
+  <li>Search "JMeter" &rarr; only this task should appear.</li>
+  <li>Click "Done" &rarr; status should change to Done.</li>
+  <li>Click "Delete" &rarr; task is removed, searching again shows "No tasks found."</li>
+  <li>Logout and then open /dashboard directly &rarr; should redirect to login page with "Please login first".</li>
+</ol>
+<p>This scenario is test case TC-13.</p>
+
+<h2>2.7 Error Guessing (Search and Add Task)</h2>
+<p>Based on common mistakes I have seen in web apps, I guessed these error-prone inputs:</p>
+<table>
+  <tr><th>Guessed input</th><th>Why it may fail</th><th>Test case</th></tr>
+  <tr><td><code>' OR '1'='1</code> in search</td><td>If the SQL query is made by joining strings, it may return all tasks or crash (SQL injection)</td><td>TC-14</td></tr>
+  <tr><td><code>%</code> in search</td><td>% is a wildcard in SQL LIKE. If not escaped, it matches everything</td><td>TC-15</td></tr>
+  <tr><td>Title with only spaces</td><td>Developer may check <code>title != ""</code> without trimming spaces</td><td>TC-16</td></tr>
+  <tr><td>Opening /dashboard after logout</td><td>Session may not be destroyed properly</td><td>covered in TC-13</td></tr>
+</table>
+
+<h2>2.8 Test Cases</h2>
+<table class="small">
+  <tr><th style="width:7%">TC ID</th><th style="width:11%">Technique</th><th style="width:20%">Description</th><th style="width:12%">Pre-condition</th><th style="width:25%">Test Data</th><th>Expected Result</th></tr>
+  <tr><td>TC-01</td><td>EP</td><td>Register with all valid data</td><td>On /register</td><td>ali_khan01, ali.khan@example.com, Secure@123, Secure@123</td><td>Account created, login page shows "Registration successful. Please login."</td></tr>
+  <tr><td>TC-02</td><td>EP</td><td>Register with too short username (I1)</td><td>On /register</td><td>ali, ali2@example.com, Secure@123, Secure@123</td><td>Error "Username must be 4-15 characters (letters, digits or _ only)"</td></tr>
+  <tr><td>TC-03</td><td>EP</td><td>Register with special character in username (I3)</td><td>On /register</td><td>ali@khan, ali3@example.com, Secure@123, Secure@123</td><td>Same username error, account not created</td></tr>
+  <tr><td>TC-04</td><td>BVA</td><td>Add task with hours = 0</td><td>Logged in</td><td>Title "BVA hours 0 test", Medium, hours 0, due today+7</td><td>Not saved, "Estimated hours must be between 1 and 40"</td></tr>
+  <tr><td>TC-05</td><td>BVA</td><td>Add task with hours = 1</td><td>Logged in</td><td>hours 1, other fields valid</td><td>Saved, "Task added successfully"</td></tr>
+  <tr><td>TC-06</td><td>BVA</td><td>Add task with hours = 40</td><td>Logged in</td><td>hours 40, other fields valid</td><td>Saved, "Task added successfully"</td></tr>
+  <tr><td>TC-07</td><td>BVA</td><td>Add task with hours = 41</td><td>Logged in</td><td>hours 41, other fields valid</td><td>Not saved, "Estimated hours must be between 1 and 40"</td></tr>
+  <tr><td>TC-08</td><td>Decision Table R1</td><td>Login with valid credentials</td><td>Account not locked</td><td>demo_user / Demo@1234</td><td>Dashboard opens with "Welcome, demo_user"</td></tr>
+  <tr><td>TC-09</td><td>Decision Table R2</td><td>Login with wrong password</td><td>Account not locked</td><td>demo_user / Wrong@123</td><td>Stays on login, "Invalid username or password (2 attempt(s) left)"</td></tr>
+  <tr><td>TC-10</td><td>Decision Table R5</td><td>Login with blank fields</td><td>On /login</td><td>(empty) / (empty)</td><td>"Username and password are required"</td></tr>
+  <tr><td>TC-11</td><td>State Transition</td><td>3 wrong passwords, then correct password</td><td>lock_test has 0 fails</td><td>lock_test / Wrong@000 (x3), then Lock@1234</td><td>Attempt 1: 2 left, Attempt 2: 1 left, Attempt 3: locked, Attempt 4 (correct): still locked</td></tr>
+  <tr><td>TC-12</td><td>State Transition</td><td>One wrong password then correct</td><td>demo_user not locked</td><td>demo_user / Wrong@999, then Demo@1234</td><td>First: invalid message, second: dashboard opens (counter reset)</td></tr>
+  <tr><td>TC-13</td><td>Scenario-Based</td><td>Add, search, done, delete, logout</td><td>Logged in as demo_user</td><td>"Prepare JMeter slides", High, 3, today+4</td><td>Every step gives success message, dashboard not accessible after logout</td></tr>
+  <tr><td>TC-14</td><td>Error Guessing</td><td>Search with SQL injection text</td><td>Logged in</td><td><code>' OR '1'='1</code></td><td>"No tasks found.", no crash, no other data shown</td></tr>
+  <tr><td>TC-15</td><td>Error Guessing</td><td>Search with % character</td><td>Logged in, demo data</td><td><code>%</code></td><td>Only "Make 100% attendance sheet" is shown (1 result)</td></tr>
+  <tr><td>TC-16</td><td>Error Guessing</td><td>Add task with title of only spaces</td><td>Logged in</td><td>Title "      ", hours 2, due today+2</td><td>Not saved, "Title must be 3-50 characters"</td></tr>
+  <tr><td>TC-17</td><td>Decision Table R4</td><td>Login with unregistered username</td><td>User does not exist</td><td>not_a_user / Demo@1234</td><td>"Invalid username or password"</td></tr>
+</table>
+<p>Total: <b>17 test cases</b> covering all six techniques (EP: 3, BVA: 4, Decision Table: 4, State Transition: 2, Scenario-Based: 1, Error Guessing: 3).</p>
+
+<!-- ======================= TASK 2 ======================= -->
+<div class="pb"></div>
+<h1>3. Task 2: Basic White-Box Testing</h1>
+<h2>3.1 Selected Function</h2>
+<p>I selected <code>summarizeTasks(tasks, today)</code> from <code>app/validators.js</code>. It is used on the dashboard to count Done, Pending, Overdue and Urgent tasks. It has one loop and three if conditions (one is nested), so it is good for CFG and path testing. Node numbers used in the CFG are written as comments.</p>
+<pre>function summarizeTasks(tasks, today) {
+  let done = 0, pending = 0, overdue = 0, urgent = 0;  // node 1
+  for (const t of tasks) {                             // node 2  (loop condition)
+    if (t.status === 'Done') {                         // node 3
+      done++;                                          // node 4
+    } else if (t.dueDate &lt; today) {                    // node 5
+      overdue++;                                       // node 6
+    } else {
+      pending++;                                       // node 7
+      if (t.priority === 'High') {                     // node 8
+        urgent++;                                      // node 9
+      }
+    }
+  }                                                    // node 10 (end of loop body)
+  return { done, pending, overdue, urgent };           // node 11
+}</pre>
+
+<h2>3.2 Control Flow Graph</h2>
+<div class="fig"><img src="images/cfg.png" class="nb" style="width:66%"><div class="cap">Figure 3: Control Flow Graph of summarizeTasks()</div></div>
+<p><b>Edges:</b> 1-2, 2-3, 2-11, 3-4, 3-5, 4-10, 5-6, 5-7, 6-10, 7-8, 8-9, 8-10, 9-10, 10-2</p>
+
+<h2>3.3 Cyclomatic Complexity</h2>
+<table>
+  <tr><th>Method</th><th>Calculation</th><th class="c">V(G)</th></tr>
+  <tr><td>Edges and Nodes</td><td>V(G) = E - N + 2 = 14 - 11 + 2</td><td class="c"><b>5</b></td></tr>
+  <tr><td>Predicate nodes</td><td>V(G) = P + 1 = 4 + 1 (nodes 2, 3, 5, 8)</td><td class="c"><b>5</b></td></tr>
+  <tr><td>Regions</td><td>4 closed regions + 1 outer region</td><td class="c"><b>5</b></td></tr>
+</table>
+<p>All three methods give <b>V(G) = 5</b>, so we need at least 5 independent paths to cover the function.</p>
+
+<h2>3.4 Independent Paths and Test Cases</h2>
+<table>
+  <tr><th style="width:6%">Path</th><th style="width:25%">Nodes</th><th>Input (today = 2026-11-29)</th><th>Expected Output</th><th style="width:8%">Test</th><th style="width:8%">Result</th></tr>
+  <tr><td>P1</td><td>1-2-11</td><td>tasks = [ ] (empty list)</td><td>{done:0, pending:0, overdue:0, urgent:0}</td><td>WB-01</td><td class="pass">PASS</td></tr>
+  <tr><td>P2</td><td>1-2-3-4-10-2-11</td><td>[{status:'Done', dueDate:'2026-11-20', priority:'Low'}]</td><td>{done:1, pending:0, overdue:0, urgent:0}</td><td>WB-02</td><td class="pass">PASS</td></tr>
+  <tr><td>P3</td><td>1-2-3-5-6-10-2-11</td><td>[{status:'Pending', dueDate:'2026-11-25', priority:'High'}]</td><td>{done:0, pending:0, overdue:1, urgent:0}</td><td>WB-03</td><td class="pass">PASS</td></tr>
+  <tr><td>P4</td><td>1-2-3-5-7-8-10-2-11</td><td>[{status:'Pending', dueDate:'2026-12-05', priority:'Medium'}]</td><td>{done:0, pending:1, overdue:0, urgent:0}</td><td>WB-04</td><td class="pass">PASS</td></tr>
+  <tr><td>P5</td><td>1-2-3-5-7-8-9-10-2-11</td><td>[{status:'Pending', dueDate:'2026-12-05', priority:'High'}]</td><td>{done:0, pending:1, overdue:0, urgent:1}</td><td>WB-05</td><td class="pass">PASS</td></tr>
+</table>
+<p>I also added one extra test (WB-06) where the due date is exactly today, to make sure a task due today is not counted as overdue (the condition uses <code>&lt;</code> not <code>&lt;=</code>). Note that WB-03 uses a High priority overdue task on purpose, to check that overdue tasks are not counted as urgent. The tests are written with the Node.js built-in test runner in <code>app/test/summarizeTasks.test.js</code> and run with <code>npm run test:unit</code>. All 6 passed.</p>
+<div class="fig"><img src="images/unit_tests.png" style="width:80%"><div class="cap">Figure 4: Output of white-box unit tests</div></div>
+
+<!-- ======================= TASK 3 ======================= -->
+<div class="pb"></div>
+<h1>4. Task 3: Test Execution and Defect Reporting</h1>
+<p>All 17 test cases from Task 1 were executed on 29 November 2026 in Google Chrome against a freshly reset database (<code>npm run reset</code>). To keep proper evidence I used Selenium to drive the browser and save a screenshot for every test case (<code>selenium/run_all.js</code> for the cases also used in Task 4, and <code>selenium/task3_other_cases.js</code> for the rest). The raw results are in <code>selenium/logs/selenium_results.csv</code> and screenshots in <code>selenium/screenshots/</code>.</p>
+
+<h2>4.1 Test Execution Report</h2>
+<table class="small">
+  <tr><th style="width:7%">TC ID</th><th style="width:20%">Input / Test Data</th><th style="width:24%">Expected Result</th><th>Actual Result</th><th style="width:8%">Status</th></tr>
+  <tr><td>TC-01</td><td>ali_khan01, ali.khan@example.com, Secure@123 x2</td><td>Account created, "Registration successful"</td><td>Redirected to login, "Registration successful. Please login."</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-02</td><td>Username "ali"</td><td>Username length error</td><td>"Username must be 4-15 characters (letters, digits or _ only)"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-03</td><td>Username "ali@khan"</td><td>Username format error</td><td>"Username must be 4-15 characters (letters, digits or _ only)"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-04</td><td>Hours = 0</td><td>Rejected with hours error</td><td>Rejected: "Estimated hours must be between 1 and 40"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-05</td><td>Hours = 1</td><td>Task saved</td><td>"Task added successfully"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-06</td><td>Hours = 40</td><td>Task saved</td><td>Rejected: "Estimated hours must be between 1 and 40"</td><td class="fail">FAIL<br>(BUG-01)</td></tr>
+  <tr><td>TC-07</td><td>Hours = 41</td><td>Rejected with hours error</td><td>Rejected: "Estimated hours must be between 1 and 40"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-08</td><td>demo_user / Demo@1234</td><td>Dashboard, "Welcome, demo_user"</td><td>Dashboard opened, heading "Welcome, demo_user"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-09</td><td>demo_user / Wrong@123</td><td>Invalid username or password message</td><td>"Invalid username or password (2 attempt(s) left)"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-10</td><td>Blank / Blank</td><td>"Username and password are required"</td><td>"Username and password are required"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-11</td><td>lock_test, Wrong@000 x3 then Lock@1234</td><td>2 left, 1 left, locked, still locked</td><td>Attempt 1: 2 attempt(s) left, Attempt 2: 1 attempt(s) left, Attempt 3: "Account is locked after 3 failed attempts", Attempt 4 (correct pwd): same locked message</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-12</td><td>demo_user, Wrong@999 then Demo@1234</td><td>Invalid message then dashboard</td><td>"Invalid username or password (2 attempt(s) left)" then "Welcome, demo_user"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-13</td><td>"Prepare JMeter slides", High, 3 hrs</td><td>All steps work, no access after logout</td><td>Task added, search showed 1 row, status changed to Done, task deleted, search shows "No tasks found.", after logout /dashboard redirected to login with "Please login first"</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-14</td><td><code>' OR '1'='1</code></td><td>"No tasks found."</td><td>"No tasks found." (0 rows), no error</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-15</td><td><code>%</code></td><td>Only 1 task "Make 100% attendance sheet"</td><td>7 tasks shown (all tasks of the user)</td><td class="fail">FAIL<br>(BUG-02)</td></tr>
+  <tr><td>TC-16</td><td>Title "      "</td><td>"Title must be 3-50 characters"</td><td>"Title must be 3-50 characters", task not saved</td><td class="pass">PASS</td></tr>
+  <tr><td>TC-17</td><td>not_a_user / Demo@1234</td><td>"Invalid username or password"</td><td>"Invalid username or password"</td><td class="pass">PASS</td></tr>
+</table>
+<table style="width:60%">
+  <tr><th>Total Executed</th><th>Passed</th><th>Failed</th><th>Pass Rate</th></tr>
+  <tr><td class="c">17</td><td class="c pass">15</td><td class="c fail">2</td><td class="c">88.2%</td></tr>
+</table>
+
+<div class="fig"><img src="images/TC-11_account_locked.png" style="width:70%"><div class="cap">Figure 5: TC-11, account stays locked even with the correct password</div></div>
+
+<h2>4.2 Defect Reports</h2>
+<h3>BUG-01: Estimated hours = 40 is rejected although 40 is a valid value</h3>
+<table class="defect">
+  <tr><td>Defect ID</td><td>BUG-01</td></tr>
+  <tr><td>Found by</td><td>TC-06 (Boundary Value Analysis)</td></tr>
+  <tr><td>Module</td><td>Add Task / Edit Task / API POST and PUT /api/tasks</td></tr>
+  <tr><td>Severity / Priority</td><td>Medium / High</td></tr>
+  <tr><td>Environment</td><td>Chrome 157, Ubuntu 26.04, TaskTrack on http://127.0.0.1:5000</td></tr>
+  <tr><td>Steps to Reproduce</td><td>1. Login as demo_user / Demo@1234<br>2. Click "+ Add Task"<br>3. Enter title "BVA hours 40 test", priority Medium, Estimated Hours 40, due date one week later<br>4. Click "Save Task"</td></tr>
+  <tr><td>Expected Result</td><td>Task is saved because the label says the range is 1-40, and "Task added successfully" is shown.</td></tr>
+  <tr><td>Actual Result</td><td>Task is not saved. Error "Estimated hours must be between 1 and 40" is shown, which contradicts itself. Same happens through the API (POST /api/tasks with hours 40 returns 400).</td></tr>
+  <tr><td>Possible cause</td><td>In <code>validateTask()</code> (app/validators.js) the condition is <code>hours &gt;= 40</code>, it should be <code>hours &gt; 40</code>. Classic off-by-one error at the upper boundary.</td></tr>
+  <tr><td>Status</td><td>Open (reported, not fixed in this submission)</td></tr>
+</table>
+<div class="fig"><img src="images/TC-06_hours_40.png" style="width:70%"><div class="cap">Figure 6: BUG-01, value 40 rejected</div></div>
+
+<h3>BUG-02: "%" in search is treated as a wildcard and shows all tasks</h3>
+<table class="defect">
+  <tr><td>Defect ID</td><td>BUG-02</td></tr>
+  <tr><td>Found by</td><td>TC-15 (Error Guessing)</td></tr>
+  <tr><td>Module</td><td>Dashboard Search / API GET /api/tasks?q=</td></tr>
+  <tr><td>Severity / Priority</td><td>Low / Medium</td></tr>
+  <tr><td>Environment</td><td>Chrome 157, Ubuntu 26.04, TaskTrack on http://127.0.0.1:5000</td></tr>
+  <tr><td>Steps to Reproduce</td><td>1. Reset database and login as demo_user / Demo@1234<br>2. Type <code>%</code> in the search box<br>3. Click "Search"</td></tr>
+  <tr><td>Expected Result</td><td>Only tasks whose title contains the "%" character are shown, i.e. only "Make 100% attendance sheet".</td></tr>
+  <tr><td>Actual Result</td><td>All 7 tasks of the user are shown. Searching "_" also returns every task (checked through the API: <code>GET /api/tasks?q=_</code> returned 6 of 6 tasks).</td></tr>
+  <tr><td>Possible cause</td><td>The search text is put directly inside the LIKE pattern (<code>'%' + keyword + '%'</code>) without escaping the special characters % and _. It is not a SQL injection because a parameterized query is used (TC-14 passed), but the search result is wrong.</td></tr>
+  <tr><td>Status</td><td>Open (reported, not fixed in this submission)</td></tr>
+</table>
+<div class="fig"><img src="images/TC-15_search_percent.png" style="width:70%"><div class="cap">Figure 7: BUG-02, searching "%" lists all tasks</div></div>
+
+<!-- ======================= TASK 4 ======================= -->
+<div class="pb"></div>
+<h1>5. Task 4: Selenium Web Automation</h1>
+<p>I automated <b>9 test cases</b> from Task 1 using <b>Selenium WebDriver with JavaScript</b> (selenium-webdriver package, Chrome). The scripts are plain Node.js scripts in the <code>selenium/</code> folder:</p>
+<table>
+  <tr><th style="width:26%">File</th><th>What it does</th><th style="width:22%">Test cases</th></tr>
+  <tr><td><code>helpers.js</code></td><td>Common functions: create Chrome driver, explicit wait helper, type text, login, set date, write log + CSV result, take screenshot</td><td>-</td></tr>
+  <tr><td><code>login_test.js</code></td><td>Valid login (positive), wrong password and blank fields (negative), logout</td><td>TC-08, TC-09, TC-10</td></tr>
+  <tr><td><code>add_task_bva_test.js</code></td><td>Adds tasks with hours 0, 1, 40, 41 using a data list (data-driven loop)</td><td>TC-04 to TC-07</td></tr>
+  <tr><td><code>search_test.js</code></td><td>Search with SQL injection text and % character</td><td>TC-14, TC-15</td></tr>
+  <tr><td><code>run_all.js</code></td><td>Runs all three scripts one after another, clears old logs, prints total</td><td>all above</td></tr>
+</table>
+
+<h3>How each requirement is covered</h3>
+<table>
+  <tr><th style="width:28%">Requirement</th><th>How it is done in my scripts</th></tr>
+  <tr><td>Browser navigation and element interaction</td><td><code>driver.get()</code> to open pages, <code>findElement(By.id(...)).click()</code>, <code>sendKeys()</code> for typing, selecting dropdown option, clicking Logout link, setting the date input.</td></tr>
+  <tr><td>Positive and negative testing</td><td>Positive: TC-08 (valid login), TC-05 (hours = 1). Negative: TC-09, TC-10, TC-04, TC-07, TC-14.</td></tr>
+  <tr><td>Verification of expected results</td><td>Each test reads the real text from the page (welcome heading, error message, success message, table rows) and compares it with the expected value. The URL is also checked (for example wrong password must not open /dashboard). PASS/FAIL is decided by these checks, not just by clicking.</td></tr>
+  <tr><td>Wait mechanisms</td><td>Only explicit waits are used: <code>until.elementLocated</code>, <code>until.elementIsVisible</code> and <code>until.urlContains</code> with a 5 second timeout. No fixed <code>sleep()</code> is used in the tests.</td></tr>
+  <tr><td>Logging / screenshots</td><td>Every step is written to <code>logs/selenium_run_log.txt</code> with time, results go to <code>logs/selenium_results.csv</code>, and a PNG screenshot is saved for each test case in <code>screenshots/</code>.</td></tr>
+</table>
+
+<h3>Code sample (from login_test.js, TC-09 negative test)</h3>
+<pre>// TC-09 negative: valid username + wrong password
+await h.login(driver, 'demo_user', 'Wrong@123');
+const err = await h.waitFor(driver, By.id('error-msg'));     // explicit wait
+actual = 'Error shown: ' + (await err.getText());
+const url = await driver.getCurrentUrl();
+const ok = actual.includes('Invalid username or password') &amp;&amp; !url.includes('/dashboard');
+await h.screenshot(driver, 'TC-09_wrong_password');
+h.saveResult('TC-09', 'Login with wrong password', expected, actual, ok ? 'PASS' : 'FAIL');</pre>
+<pre>// helpers.js - explicit wait used by all tests
+async function waitFor(driver, locator) {
+  const el = await driver.wait(until.elementLocated(locator), WAIT);
+  await driver.wait(until.elementIsVisible(el), WAIT);
+  return el;
+}</pre>
+
+<h3>Execution Result</h3>
+<p>Command: <code>npm run reset</code>, <code>npm start</code> and then <code>node selenium/run_all.js</code>. Result: <b>9 test cases, 7 PASS, 2 FAIL</b>. The 2 failures are TC-06 and TC-15, which are the real defects BUG-01 and BUG-02 (the scripts are working correctly, the app is wrong).</p>
+<div class="fig"><img src="images/selenium_log.png" style="width:100%"><div class="cap">Figure 8: Selenium execution log (run_all.js)</div></div>
+<div class="fig"><img src="images/TC-09_wrong_password.png" style="width:62%"><div class="cap">Figure 9: Screenshot taken by Selenium for negative test TC-09</div></div>
+
+<!-- ======================= TASK 5 ======================= -->
+<div class="pb"></div>
+<h1>6. Task 5: API Testing Using Postman</h1>
+<p>I made a Postman collection with <b>10 requests</b> for the TaskTrack REST API. It uses an environment variable <code>{{baseUrl}}</code> = http://127.0.0.1:5000. The login request saves the token into a collection variable, and the create request saves the new task id, so the next requests (GET by id, PUT, DELETE) use that id automatically. A collection pre-request script sets the due date to today + 7 days so the test does not fail on a later date.</p>
+<table class="small">
+  <tr><th style="width:4%">#</th><th style="width:9%">Method</th><th style="width:20%">Endpoint</th><th style="width:9%">Type</th><th style="width:10%">Expected Status</th><th>Assertions (response fields validated)</th></tr>
+  <tr><td>1</td><td>POST</td><td>/api/login</td><td>Positive</td><td>200</td><td>token is a 40 char string, username = demo_user, response time &lt; 1000 ms</td></tr>
+  <tr><td>2</td><td>POST</td><td>/api/login (wrong pwd)</td><td>Negative</td><td>401</td><td>error contains "Invalid username or password", no token returned</td></tr>
+  <tr><td>3</td><td>GET</td><td>/api/tasks</td><td>Positive</td><td>200</td><td>tasks is array, count = tasks.length, every task has id, title, priority, hours, dueDate, status</td></tr>
+  <tr><td>4</td><td>POST</td><td>/api/tasks</td><td>Positive</td><td>201</td><td>title and hours same as sent, status = Pending, id saved</td></tr>
+  <tr><td>5</td><td>GET</td><td>/api/tasks/{{taskId}}</td><td>Positive</td><td>200</td><td>returned id = saved taskId</td></tr>
+  <tr><td>6</td><td>PUT</td><td>/api/tasks/{{taskId}}</td><td>Positive</td><td>200</td><td>priority = High, hours = 8, status = Done</td></tr>
+  <tr><td>7</td><td>POST</td><td>/api/tasks (hours 0)</td><td>Negative</td><td>400</td><td>errors array includes hours validation message</td></tr>
+  <tr><td>8</td><td>DELETE</td><td>/api/tasks/{{taskId}}</td><td>Positive</td><td>200</td><td>message = "Task deleted"</td></tr>
+  <tr><td>9</td><td>GET</td><td>/api/tasks/{{taskId}} (deleted)</td><td>Negative</td><td>404</td><td>error = "Task not found"</td></tr>
+  <tr><td>10</td><td>GET</td><td>/api/tasks (no token)</td><td>Negative</td><td>401</td><td>error contains "Unauthorized"</td></tr>
+</table>
+<p>All four HTTP methods (GET, POST, PUT, DELETE) are used and there are 4 negative cases. Example test script of request 4:</p>
+<pre>pm.test('Status code is 201 Created', () =&gt; pm.response.to.have.status(201));
+const json = pm.response.json();
+pm.test('Title and hours saved correctly', () =&gt; {
+  pm.expect(json.title).to.eql('API test task from Postman');
+  pm.expect(json.hours).to.eql(5);
+});
+pm.test('New task status is Pending', () =&gt; pm.expect(json.status).to.eql('Pending'));
+pm.collectionVariables.set('taskId', json.id);</pre>
+
+<h3>Execution Results</h3>
+<p>The collection was run with Newman (the command line runner of Postman) using <code>npm run test:api</code>. The same collection file can be imported in the Postman app and run with the Collection Runner. Result: <b>10 requests, 26 assertions, 0 failed</b>, average response time 18.9 ms. The JSON report is saved in <code>postman/results/newman_results.json</code>.</p>
+<table style="width:70%">
+  <tr><th>Requests</th><th>Assertions</th><th>Failed</th><th>Avg response time</th></tr>
+  <tr><td class="c">10</td><td class="c">26</td><td class="c">0</td><td class="c">18.9 ms</td></tr>
+</table>
+<div class="fig"><img src="images/newman_part1.png" style="width:82%"><div class="cap">Figure 10: Newman run output (requests 1-5)</div></div>
+<div class="fig"><img src="images/newman_part2.png" style="width:82%"><div class="cap">Figure 11: Newman run output (requests 6-10 and summary)</div></div>
+
+<!-- ======================= TASK 6 ======================= -->
+<div class="pb"></div>
+<h1>7. Task 6: Performance Testing Using JMeter</h1>
+<p>I load tested the <b>GET /api/tasks</b> endpoint because it is the most used endpoint (the dashboard and the API both list tasks) and it reads from the database. The test was done only on my local deployment (127.0.0.1).</p>
+
+<h2>7.1 Test Plan Configuration</h2>
+<p>File: <code>jmeter/TaskTrack_GET_Tasks_Load_Test.jmx</code></p>
+<ul>
+  <li><b>setUp Thread Group:</b> 1 thread sends POST /api/login once, a JSON Extractor gets the token, and a small JSR223 (Groovy) post-processor saves it as a JMeter property so all virtual users can use it.</li>
+  <li><b>Main Thread Group:</b> users = <code>${__P(users,5)}</code>, ramp-up = 1 s, loop count = 200.</li>
+  <li><b>HTTP Header Manager:</b> <code>Authorization: Bearer ${__P(token)}</code></li>
+  <li><b>HTTP Request:</b> GET /api/tasks (HTTP Request Defaults: 127.0.0.1:5000)</li>
+  <li><b>Assertions:</b> Response code = 200, and response body contains "tasks".</li>
+  <li><b>Listeners:</b> Summary Report and Aggregate Report (GUI), plus .jtl file and HTML dashboard in non-GUI mode.</li>
+</ul>
+<table>
+  <tr><th>Setting</th><th class="c">Run 1</th><th class="c">Run 2</th></tr>
+  <tr><td>Concurrent virtual users (threads)</td><td class="c"><b>5</b></td><td class="c"><b>20</b></td></tr>
+  <tr><td>Ramp-up period</td><td class="c">1 s</td><td class="c">1 s</td></tr>
+  <tr><td>Loop count per user</td><td class="c">200</td><td class="c">200</td></tr>
+  <tr><td>Total requests to GET /api/tasks</td><td class="c">1000</td><td class="c">4000</td></tr>
+  <tr><td>Think time</td><td class="c">none</td><td class="c">none</td></tr>
+  <tr><td>Command</td><td colspan="2"><code>jmeter -n -t jmeter/TaskTrack_GET_Tasks_Load_Test.jmx -Jusers=5 (or 20) -l results/run_N_users.jtl -e -o results/run_N_users_dashboard</code></td></tr>
+</table>
+<p>Only the number of users was changed between the two runs. The database was reset and the app restarted before running, so the data (6 tasks for demo_user) was the same for both runs.</p>
+<p><i>Note:</i> In my first try I used a 5 s ramp-up with 20 loops, but each user finished its 20 requests in less than 0.1 s, so the users were not really running at the same time. I changed it to 1 s ramp-up and 200 loops so that the users overlap and the test actually measures concurrent load.</p>
+
+<h2>7.2 Results</h2>
+<p>The values below are only for the GET /api/tasks sampler (the single setUp login request is not included). I calculated them from the .jtl files with <code>jmeter/summarize_results.js</code> and they match the JMeter HTML dashboard.</p>
+<table>
+  <tr><th>Users</th><th class="c">Samples</th><th class="c">Average (ms)</th><th class="c">Median (ms)</th><th class="c">90% (ms)</th><th class="c">95% (ms)</th><th class="c">Max (ms)</th><th class="c">Throughput (req/s)</th><th class="c">Error %</th></tr>
+  <tr><td>5</td><td class="c">1000</td><td class="c">1.10</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">10</td><td class="c">932.8</td><td class="c">0.00%</td></tr>
+  <tr><td>20</td><td class="c">4000</td><td class="c">2.33</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">9</td><td class="c">3065.1</td><td class="c">0.00%</td></tr>
+</table>
+<div class="fig"><img src="images/jmeter_chart.png" class="nb" style="width:80%"><div class="cap">Figure 12: Comparison of average response time and throughput</div></div>
+<div class="fig"><img src="images/jmeter_stats_5_users.png" style="width:100%"><div class="cap">Figure 13: JMeter dashboard statistics, 5 users</div></div>
+<div class="fig"><img src="images/jmeter_stats_20_users.png" style="width:100%"><div class="cap">Figure 14: JMeter dashboard statistics, 20 users</div></div>
+
+<h2>7.3 Performance Comparison</h2>
+<ul>
+  <li><b>Average response time</b> increased from 1.10 ms to 2.33 ms (about 2.1 times) when users went from 5 to 20. The 95th percentile also went from 2 ms to 4 ms. The reason is that Node.js handles requests on a single main thread, so when 20 users send requests at the same time, requests have to wait in the queue a little longer before they are processed.</li>
+  <li><b>Throughput</b> increased from 932.8 to 3065.1 requests per second (about 3.3 times for 4 times more users). This means the server was not yet at its limit with 20 users, it was able to serve more requests when more users were sending them. It did not grow exactly 4 times because of the extra waiting time mentioned above.</li>
+  <li><b>Error rate</b> was 0% in both runs. All 5000 requests returned HTTP 200 with the task list, so the app is stable under this load.</li>
+  <li>Response times are very small because everything ran on the same machine (no network delay) and the endpoint is simple. Also JMeter itself was using the same CPU, so the real server capacity might be a bit higher. With a real network and more data the times would be higher, but the trend (response time slowly going up with more users) would be the same.</li>
+</ul>
+
+<!-- ======================= TASK 7 ======================= -->
+<div class="pb"></div>
+<h1>8. Task 7: Collaboration Using Git and GitHub</h1>
+<p><b>Repository link:</b> <span id="repo-link"><a href="https://github.com/moodi-mrt/SQE-Assignment3-TaskTrack">https://github.com/moodi-mrt/SQE-Assignment3-TaskTrack</a></span></p>
+<p>I did this assignment individually, so all commits are mine. I still followed the normal team workflow: the <code>main</code> branch has the application, and each part of the testing work was done on a separate <b>feature branch</b> and merged into main through a <b>pull request</b>.</p>
+<table>
+  <tr><th style="width:32%">Branch</th><th>Content</th><th style="width:22%">Merged via</th></tr>
+  <tr><td><code>main</code></td><td>TaskTrack application, white-box unit tests, README</td><td>-</td></tr>
+  <tr><td><code>feature/selenium-tests</code></td><td>Selenium scripts, logs and screenshots (Task 3 + Task 4)</td><td>Pull Request #1</td></tr>
+  <tr><td><code>feature/api-performance-tests</code></td><td>Postman collection + results, JMeter test plan + results</td><td>Pull Request #2</td></tr>
+  <tr><td><code>docs/testing-report</code></td><td>Final report PDF, figures, README update</td><td>Pull Request #3</td></tr>
+</table>
+<p>The README file explains how to install, reset the database, run the app, and run each type of test (unit, Selenium, Postman/Newman, JMeter).</p>
+<h3>Commit History</h3>
+<pre id="git-log">5afdcf0  29-11-2026 23:18  Merge pull request #2 from moodi-mrt/feature/api-performance-tests
+c00813f  29-11-2026 23:18  Merge pull request #1 from moodi-mrt/feature/selenium-tests
+4994b85  29-11-2026 23:17  Track figure source files in .gitignore
+8eeb7c8  29-11-2026 23:16  Add JMeter load test plan for GET /api/tasks and results for 5 and 20 users
+c80b833  29-11-2026 23:16  Add Selenium execution logs, CSV results and screenshots
+8ddd863  29-11-2026 23:16  Add Postman collection (10 requests, 26 assertions) and Newman results
+6027b4b  29-11-2026 23:16  Add script to execute remaining Task 1 test cases for the execution report
+aa40d1f  29-11-2026 23:16  Add Selenium JS tests for login, add task BVA and search (explicit waits, logging, screenshots)
+f8617a6  29-11-2026 23:16  Add README with setup and run instructions
+656361b  29-11-2026 23:16  Add white-box unit tests for summarizeTasks (basis path testing)
+9322287  29-11-2026 23:16  Add TaskTrack app (Express + SQLite) with login, register, tasks CRUD, search and REST API</pre>
+
+<!-- ======================= TASK 8 ======================= -->
+<div class="pb"></div>
+<h1>9. Task 8: Final Testing Summary</h1>
+<table>
+  <tr><th style="width:24%">Area</th><th>Summary</th></tr>
+  <tr><td>Techniques applied</td><td>Black-box: Equivalence Partitioning, Boundary Value Analysis, Decision Table, State Transition, Scenario-Based, Error Guessing. White-box: CFG, cyclomatic complexity (V(G) = 5) and basis path testing. Automation: Selenium (UI), Postman/Newman (API), JMeter (performance).</td></tr>
+  <tr><td>Test case outcomes</td><td>17 black-box test cases executed: <b>15 passed, 2 failed</b> (88.2%). 6 white-box unit tests: all passed.</td></tr>
+  <tr><td>Defects</td><td><b>BUG-01</b> (Medium): estimated hours = 40 is rejected due to off-by-one condition. <b>BUG-02</b> (Low): % and _ in search act as wildcards and return all tasks. Both are open.</td></tr>
+  <tr><td>Selenium</td><td>9 test cases automated in JavaScript with explicit waits, logs, CSV results and screenshots. 7 passed, 2 failed, the failures are the same two real defects.</td></tr>
+  <tr><td>Postman</td><td>10 requests (GET, POST, PUT, DELETE), 26 assertions on status codes and response fields, 4 negative cases. All passed.</td></tr>
+  <tr><td>JMeter</td><td>GET /api/tasks with 5 and 20 users: average response time 1.10 ms &rarr; 2.33 ms, throughput 932.8 &rarr; 3065.1 req/s, 0% errors in both runs. No performance problem at this load.</td></tr>
+</table>
+<h3>Overall assessment of application quality</h3>
+<p>Overall TaskTrack is in a good condition for a small application. The main features (registration, login with account lock, task add/edit/delete, search, API) all work as required, the security related checks passed (SQL injection text did not work, the account lock cannot be bypassed with the correct password, pages and API cannot be used without login or token) and the API is fast and stable under the tested load. The two defects found are both input-handling problems: one is a boundary mistake and the other is missing escaping of special characters in search. They do not crash the app, but BUG-01 should be fixed before release because it blocks valid user input and the error message confuses the user. I would also recommend adding unit tests for <code>validateTask()</code> at the boundary values, so this type of off-by-one mistake is caught early next time.</p>
+
+</body>
+</html>

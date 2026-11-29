@@ -1,0 +1,19 @@
+<html><body style="margin:0;background:#fff;font-family:Arial">
+<svg width="830" height="340" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs>
+<style>rect{fill:#fff;stroke:#000;stroke-width:1.6;rx:12} .lock{fill:#fde2e2} .in{fill:#dff3e3} text{font-size:14px} .s{text-anchor:middle;font-weight:bold} .t{font-size:12px;fill:#1f4e79} line,path{stroke:#000;stroke-width:1.4;fill:none;marker-end:url(#a)}</style>
+<line x1="20" y1="80" x2="48" y2="80"/>
+<rect x="50" y="50" width="130" height="60"/><text x="115" y="76" class="s">S0</text><text x="115" y="96" class="s" style="font-weight:normal">Logged out (0 fails)</text>
+<rect x="250" y="50" width="130" height="60"/><text x="315" y="76" class="s">S1</text><text x="315" y="96" class="s" style="font-weight:normal">1 failed attempt</text>
+<rect x="450" y="50" width="130" height="60"/><text x="515" y="76" class="s">S2</text><text x="515" y="96" class="s" style="font-weight:normal">2 failed attempts</text>
+<rect x="650" y="50" width="150" height="60" class="lock"/><text x="725" y="76" class="s">S3</text><text x="725" y="96" class="s" style="font-weight:normal">Account Locked</text>
+<rect x="250" y="260" width="130" height="60" class="in"/><text x="315" y="286" class="s">S4</text><text x="315" y="306" class="s" style="font-weight:normal">Logged in</text>
+<line x1="180" y1="80" x2="248" y2="80"/><text x="186" y="72" class="t">wrong pwd</text>
+<line x1="380" y1="80" x2="448" y2="80"/><text x="386" y="72" class="t">wrong pwd</text>
+<line x1="580" y1="80" x2="648" y2="80"/><text x="586" y="72" class="t">wrong pwd</text>
+<path d="M700,50 C690,5 760,5 750,48"/><text x="690" y="14" class="t">any password</text>
+<line x1="115" y1="110" x2="270" y2="258"/><text x="120" y="190" class="t">correct pwd</text>
+<line x1="315" y1="110" x2="315" y2="258"/><text x="322" y="190" class="t">correct pwd (reset count)</text>
+<line x1="515" y1="110" x2="362" y2="258"/><text x="468" y="215" class="t">correct pwd (reset count)</text>
+<path d="M250,300 C120,330 60,200 80,112"/><text x="70" y="300" class="t">logout</text>
+</svg></body></html>
