@@ -1,0 +1,18 @@
+TestCaseID,Title,Expected,Actual,Status,Time
+TC-08,"Login with valid credentials","Dashboard opens with 'Welcome, demo_user'","Dashboard opened, heading: Welcome, demo_user",PASS,11:12:33 PM
+TC-09,"Login with wrong password","Stay on login page with 'Invalid username or password' message","Error shown: Invalid username or password (2 attempt(s) left)",PASS,11:12:34 PM
+TC-10,"Login with blank fields","Message 'Username and password are required'","Error shown: Username and password are required",PASS,11:12:34 PM
+TC-04,"Add task with estimated hours = 0","Task not saved, error 'Estimated hours must be between 1 and 40'","Rejected: Estimated hours must be between 1 and 40",PASS,11:12:36 PM
+TC-05,"Add task with estimated hours = 1","Task saved, 'Task added successfully' shown","Saved: Task added successfully",PASS,11:12:37 PM
+TC-06,"Add task with estimated hours = 40","Task saved, 'Task added successfully' shown","Rejected: Estimated hours must be between 1 and 40",FAIL,11:12:38 PM
+TC-07,"Add task with estimated hours = 41","Task not saved, error 'Estimated hours must be between 1 and 40'","Rejected: Estimated hours must be between 1 and 40",PASS,11:12:38 PM
+TC-14,"Search with ' OR '1'='1","'No tasks found.' and no server error","No tasks found. (0 rows)",PASS,11:12:40 PM
+TC-15,"Search with '%' character","Only 1 task shown: 'Make 100% attendance sheet'","7 task(s) shown: Fix bug in web project | Submit DB lab task | Write SQE assignment report | Prepare for OS quiz | Make 100% attendance sheet | BVA hours 1 test | Read chapter 7 of SE book",FAIL,11:12:40 PM
+TC-01,"Register with valid data (valid EP class)","Account created, login page shows 'Registration successful'","Registration successful. Please login.",PASS,11:12:42 PM
+TC-02,"Register with 3 character username","Error 'Username must be 4-15 characters...'","Username must be 4-15 characters (letters, digits or _ only)",PASS,11:12:43 PM
+TC-03,"Register with special character in username","Error 'Username must be 4-15 characters (letters, digits or _ only)'","Username must be 4-15 characters (letters, digits or _ only)",PASS,11:12:44 PM
+TC-17,"Login with unregistered username","Error 'Invalid username or password', stay on login page","Invalid username or password",PASS,11:12:44 PM
+TC-11,"3 wrong passwords then correct password","S0->S1->S2->Locked. 4th attempt with correct password still shows 'Account is locked'","Attempt 1: Invalid username or password (2 attempt(s) left) / Attempt 2: Invalid username or password (1 attempt(s) left) / Attempt 3: Account is locked after 3 failed attempts. Contact admin. / Attempt 4: Account is locked after 3 failed attempts. Contact admin.",PASS,11:12:46 PM
+TC-12,"One wrong password then correct password","S0->S1->Logged In, counter reset","Attempt 1: Invalid username or password (2 attempt(s) left) / Attempt 2: Welcome, demo_user",PASS,11:12:47 PM
+TC-13,"Add -> search -> mark done -> delete -> logout","Every step works and dashboard is not accessible after logout","Add: Task added successfully / Search: 1 row(s) / Done: Task marked as done / Status now: Done / Delete: Task deleted successfully / Search again: No tasks found. / Open dashboard after logout: Please login first",PASS,11:12:49 PM
+TC-16,"Add task with title of only spaces","Task not saved, error 'Title must be 3-50 characters'","Title must be 3-50 characters",PASS,11:12:51 PM
