@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f2f4f7; color: #222; }
+.navbar { background: #1f4e79; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+.navbar a { color: #fff; text-decoration: none; }
+.brand { font-weight: bold; font-size: 20px; }
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; padding: 20px 24px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.card.small { max-width: 420px; margin: 0 auto; }
+label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
+input, select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #bbb; border-radius: 4px; }
+small { color: #666; font-size: 12px; }
+button, .btn { background: #1f4e79; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 14px; text-decoration: none; display: inline-block; font-size: 14px; }
+.error { background: #fde2e2; color: #a40000; padding: 8px 12px; border-radius: 4px; }
+.error-list { padding-left: 28px; }
+.success { background: #dff3e3; color: #155724; padding: 8px 12px; border-radius: 4px; }
+.summary { display: flex; gap: 12px; margin: 16px 0; }
+.box { flex: 1; background: #fff; border-left: 5px solid #1f4e79; padding: 10px 14px; border-radius: 4px; }
+.box span { font-size: 26px; font-weight: bold; }
+.box p { margin: 2px 0 0; color: #555; }
+.box.red { border-color: #c0392b; } .box.green { border-color: #27ae60; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.toolbar form { display: flex; gap: 6px; align-items: center; }
+.toolbar input { width: 260px; margin: 0; }
+.toolbar button, .toolbar .btn { margin: 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; font-size: 14px; }
+th { background: #e8eef5; }
+.actions form { display: inline; }
+.link-btn { background: none; color: #1f4e79; padding: 0 4px; margin: 0; text-decoration: underline; }
+.delete-btn { color: #c0392b; }
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.tag.high { background: #fbd5d5; } .tag.medium { background: #fdf0c4; } .tag.low { background: #d6ecd9; }
+.overdue { color: #c0392b; font-size: 12px; }
+.muted { color: #777; font-size: 13px; }

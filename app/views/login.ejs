@@ -1,0 +1,15 @@
+<%- include('header') %>
+<div class="card small">
+  <h2>Login</h2>
+  <% if (msg) { %><p class="success" id="success-msg"><%= msg %></p><% } %>
+  <% if (error) { %><p class="error" id="error-msg"><%= error %></p><% } %>
+  <form method="POST" action="/login" id="loginForm">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= username %>">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <button type="submit" id="loginBtn">Login</button>
+  </form>
+  <p>New user? <a href="/register" id="registerLink">Create an account</a></p>
+</div>
+<%- include('end') %>

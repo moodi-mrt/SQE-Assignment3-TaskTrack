@@ -1,0 +1,26 @@
+<%- include('header') %>
+<div class="card small">
+  <h2><%= heading %></h2>
+  <% if (errors.length > 0) { %>
+    <ul class="error error-list" id="error-list">
+      <% errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+    </ul>
+  <% } %>
+  <form method="POST" action="<%= action %>" id="taskForm">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="<%= task.title || '' %>">
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority">
+      <% ['Low','Medium','High'].forEach(function(p) { %>
+        <option value="<%= p %>" <%= task.priority === p ? 'selected' : '' %>><%= p %></option>
+      <% }) %>
+    </select>
+    <label for="hours">Estimated Hours (1-40)</label>
+    <input type="text" id="hours" name="hours" value="<%= task.hours || '' %>">
+    <label for="dueDate">Due Date</label>
+    <input type="date" id="dueDate" name="dueDate" value="<%= task.dueDate || '' %>">
+    <button type="submit" id="saveTaskBtn">Save Task</button>
+    <a href="/dashboard" id="cancelLink">Cancel</a>
+  </form>
+</div>
+<%- include('end') %>

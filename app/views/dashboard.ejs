@@ -1,0 +1,49 @@
+<%- include('header') %>
+<h2 id="welcome">Welcome, <%= username %></h2>
+<% if (msg) { %><p class="success" id="success-msg"><%= msg %></p><% } %>
+
+<div class="summary">
+  <div class="box"><span id="count-pending"><%= summary.pending %></span><p>Pending</p></div>
+  <div class="box"><span id="count-urgent"><%= summary.urgent %></span><p>Urgent (High)</p></div>
+  <div class="box red"><span id="count-overdue"><%= summary.overdue %></span><p>Overdue</p></div>
+  <div class="box green"><span id="count-done"><%= summary.done %></span><p>Done</p></div>
+</div>
+
+<div class="toolbar">
+  <form method="GET" action="/dashboard" id="searchForm">
+    <input type="text" name="q" id="search" placeholder="Search tasks by title" value="<%= q %>">
+    <button type="submit" id="searchBtn">Search</button>
+    <% if (q) { %><a href="/dashboard" id="clearSearch">Clear</a><% } %>
+  </form>
+  <a href="/tasks/new" class="btn" id="addTaskLink">+ Add Task</a>
+</div>
+
+<% if (tasks.length === 0) { %>
+  <p id="no-results">No tasks found.</p>
+<% } else { %>
+<table id="taskTable">
+  <thead>
+    <tr><th>Title</th><th>Priority</th><th>Hours</th><th>Due Date</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  <% tasks.forEach(function(t) { %>
+    <tr class="task-row" data-id="<%= t.id %>">
+      <td class="task-title"><%= t.title %></td>
+      <td><span class="tag <%= t.priority.toLowerCase() %>"><%= t.priority %></span></td>
+      <td><%= t.hours %></td>
+      <td><%= t.due_date %><% if (t.status !== 'Done' && t.due_date < today) { %> <span class="overdue">(overdue)</span><% } %></td>
+      <td class="task-status"><%= t.status %></td>
+      <td class="actions">
+        <a href="/tasks/<%= t.id %>/edit" class="edit-link">Edit</a>
+        <% if (t.status !== 'Done') { %>
+        <form method="POST" action="/tasks/<%= t.id %>/done"><button class="link-btn done-btn">Done</button></form>
+        <% } %>
+        <form method="POST" action="/tasks/<%= t.id %>/delete"><button class="link-btn delete-btn">Delete</button></form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<p class="muted" id="result-count"><%= tasks.length %> task(s) shown</p>
+<% } %>
+<%- include('end') %>

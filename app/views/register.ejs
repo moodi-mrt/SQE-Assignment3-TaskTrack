@@ -1,0 +1,24 @@
+<%- include('header') %>
+<div class="card small">
+  <h2>Create Account</h2>
+  <% if (errors.length > 0) { %>
+    <ul class="error error-list" id="error-list">
+      <% errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+    </ul>
+  <% } %>
+  <form method="POST" action="/register" id="registerForm">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= form.username || '' %>">
+    <small>4-15 characters, letters, digits or underscore</small>
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" value="<%= form.email || '' %>">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <small>8-20 characters, at least one digit and one uppercase letter</small>
+    <label for="confirm">Confirm Password</label>
+    <input type="password" id="confirm" name="confirm">
+    <button type="submit" id="registerBtn">Register</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+</div>
+<%- include('end') %>
