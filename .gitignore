@@ -2,4 +2,3 @@ node_modules/
 app/tasktrack.db
 *.log.lck
 .DS_Store
-report/figure_src/*.html
