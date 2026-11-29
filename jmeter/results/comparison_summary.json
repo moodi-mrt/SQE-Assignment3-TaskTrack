@@ -1,0 +1,26 @@
+{
+  "5 users": {
+    "samples": 1000,
+    "avg": "1.10",
+    "min": 0,
+    "median": 1,
+    "p90": 2,
+    "p95": 2,
+    "max": 10,
+    "throughput": "932.8",
+    "errorPct": "0.00",
+    "durationSec": "1.07"
+  },
+  "20 users": {
+    "samples": 4000,
+    "avg": "2.33",
+    "min": 0,
+    "median": 2,
+    "p90": 3,
+    "p95": 4,
+    "max": 9,
+    "throughput": "3065.1",
+    "errorPct": "0.00",
+    "durationSec": "1.30"
+  }
+}
