@@ -1,0 +1,3950 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "b7fb4999-9c32-4408-ad0f-5099f72b4b17",
+        "name": "01 - Login with valid credentials (POST)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Demo@1234\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "764b0579-12be-4e40-a9d5-003fe619a686",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                "const json = pm.response.json();",
+                "pm.test('Response has a token', () => { pm.expect(json.token).to.be.a('string').and.have.lengthOf(40); });",
+                "pm.test('Username in response is demo_user', () => pm.expect(json.username).to.eql('demo_user'));",
+                "pm.test('Response time is below 1000 ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                "pm.collectionVariables.set('token', json.token);"
+              ],
+              "_lastExecutionId": "d2a720b0-bf09-4f22-9d9a-42b67408e039"
+            }
+          }
+        ]
+      },
+      {
+        "id": "71da659b-341b-4aa4-9904-a93905179c63",
+        "name": "02 - Login with wrong password (negative)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Wrong@111\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8552ec6f-4487-4886-8c13-eda783fed469",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                "pm.test('Error message is returned', () => pm.expect(pm.response.json().error).to.include('Invalid username or password'));",
+                "pm.test('No token in response', () => pm.expect(pm.response.json().token).to.be.undefined);"
+              ],
+              "_lastExecutionId": "1538da36-7a3a-4f97-897a-9709a48a360a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "de0c61c6-e078-48e8-a55c-6908dd2176c8",
+        "name": "03 - Get all tasks (GET)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "cc47714f-d9cf-44fe-9189-a8c2c510ba4c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                "const json = pm.response.json();",
+                "pm.test('tasks is an array and count matches', () => { pm.expect(json.tasks).to.be.an('array'); pm.expect(json.count).to.eql(json.tasks.length); });",
+                "pm.test('Each task has id, title, priority, hours, dueDate, status', () => { json.tasks.forEach(t => pm.expect(t).to.have.all.keys('id','title','priority','hours','dueDate','status')); });"
+              ],
+              "_lastExecutionId": "6147bfca-02ac-4c99-ae8e-dc597d9b2784"
+            }
+          }
+        ]
+      },
+      {
+        "id": "caf6f9a8-1173-4b06-9edd-e243f1feab0f",
+        "name": "04 - Create a new task (POST)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"API test task from Postman\",\n  \"priority\": \"Medium\",\n  \"hours\": 5,\n  \"dueDate\": \"{{dueDate}}\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "1e4acf00-3818-446c-bd42-9a2ad3b954d7",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 201 Created', () => pm.response.to.have.status(201));",
+                "const json = pm.response.json();",
+                "pm.test('Title and hours saved correctly', () => { pm.expect(json.title).to.eql('API test task from Postman'); pm.expect(json.hours).to.eql(5); });",
+                "pm.test('New task status is Pending', () => pm.expect(json.status).to.eql('Pending'));",
+                "pm.collectionVariables.set('taskId', json.id);"
+              ],
+              "_lastExecutionId": "eb24e9a8-63aa-422f-b270-facd22a05bb3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "071cfde8-112f-46da-8342-e6edad83fe41",
+        "name": "05 - Get the created task by id (GET)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks",
+              "{{taskId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "139648dd-52a9-4bc2-8e6c-881508e68be9",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                "pm.test('Correct task is returned', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('taskId'))));"
+              ],
+              "_lastExecutionId": "0a597297-f06d-43bc-88c8-8d338745f29b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "76e9ed46-7697-434c-b9fb-57b99e7f6c7d",
+        "name": "06 - Update the task (PUT)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks",
+              "{{taskId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"API test task - updated\",\n  \"priority\": \"High\",\n  \"hours\": 8,\n  \"dueDate\": \"{{dueDate}}\",\n  \"status\": \"Done\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "01a60e79-a708-432f-b506-d6421974f030",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                "const json = pm.response.json();",
+                "pm.test('Priority changed to High and hours to 8', () => { pm.expect(json.priority).to.eql('High'); pm.expect(json.hours).to.eql(8); });",
+                "pm.test('Status changed to Done', () => pm.expect(json.status).to.eql('Done'));"
+              ],
+              "_lastExecutionId": "4831b8ac-7225-43e2-a401-58105d3db1c8"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e6959876-97f6-4c6b-bd44-e7f1b5d0ccaa",
+        "name": "07 - Create task with invalid hours (negative)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Invalid hours task\",\n  \"priority\": \"Low\",\n  \"hours\": 0,\n  \"dueDate\": \"{{dueDate}}\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "94034652-3d70-4f0d-a5de-86658abd76b8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                "pm.test('Validation error for hours', () => pm.expect(pm.response.json().errors).to.include('Estimated hours must be between 1 and 40'));"
+              ],
+              "_lastExecutionId": "de22907c-912d-4c98-b85e-9b02bcd7803a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "44bdbb4c-c6eb-405d-859a-bd695476377d",
+        "name": "08 - Delete the task (DELETE)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks",
+              "{{taskId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "02d5125d-3dcb-49a8-9288-aa24f3bc4c69",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                "pm.test('Delete message returned', () => pm.expect(pm.response.json().message).to.eql('Task deleted'));"
+              ],
+              "_lastExecutionId": "816375ee-29c0-4f79-b520-90983329229a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2aa406fd-ba2f-4e66-be84-8ee8afb100c2",
+        "name": "09 - Get deleted task (negative, expect 404)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks",
+              "{{taskId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "9f85b604-aa97-4e9c-9751-dd3f6c96e1b5",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                "pm.test('Error says Task not found', () => pm.expect(pm.response.json().error).to.eql('Task not found'));"
+              ],
+              "_lastExecutionId": "ac1c3633-dd4d-47f7-b4ff-900b3aa4ab08"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9acde237-832c-4f16-8466-17bf0e4c5860",
+        "name": "10 - Get tasks without token (negative, expect 401)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f21ea922-9fc2-40f9-9136-c2ebad0968ca",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                "pm.test('Unauthorized error message', () => pm.expect(pm.response.json().error).to.include('Unauthorized'));"
+              ],
+              "_lastExecutionId": "744c399c-29c6-493c-83e5-a045fd392fe8"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "61d984b7-bc6b-4453-9869-3a62eb7375c4",
+          "type": "text/javascript",
+          "exec": [
+            "// due date = today + 7 days (so it is never in the past)",
+            "const d = new Date(); d.setDate(d.getDate() + 7);",
+            "pm.collectionVariables.set('dueDate', d.toISOString().slice(0, 10));"
+          ],
+          "_lastExecutionId": "0160550a-7d8a-4383-8923-0838128031d2"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "",
+        "key": "token"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "taskId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "dueDate"
+      }
+    ],
+    "info": {
+      "_postman_id": "7e6883fd-777f-40c7-9eeb-c6321f9cb574",
+      "name": "TaskTrack API Tests - Mehmood Khan (24P-3037)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "SQE Assignment 3 - Task 5. API tests for the TaskTrack REST API (login, tasks CRUD) with positive and negative cases.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "d02ed63e-ef4c-4d18-894b-9ef7d62eadf6",
+    "name": "TaskTrack Local",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5000",
+        "key": "baseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "6df30325-ae1c-4709-937b-44215129623d",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 20,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 26,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 18.9,
+      "responseMin": 3,
+      "responseMax": 72,
+      "responseSd": 25.905404841461166,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795975494462,
+      "completed": 1795975494903
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 10,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "e1eadf57-5e14-4a4d-8bd2-c46f8f5ba6ef",
+          "httpRequestId": "a5b885ed-ae15-4a2d-a28b-5307f8399b54"
+        },
+        "item": {
+          "id": "b7fb4999-9c32-4408-ad0f-5099f72b4b17",
+          "name": "01 - Login with valid credentials (POST)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Demo@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "764b0579-12be-4e40-a9d5-003fe619a686",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has a token', () => { pm.expect(json.token).to.be.a('string').and.have.lengthOf(40); });",
+                  "pm.test('Username in response is demo_user', () => pm.expect(json.username).to.eql('demo_user'));",
+                  "pm.test('Response time is below 1000 ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.collectionVariables.set('token', json.token);"
+                ],
+                "_lastExecutionId": "d2a720b0-bf09-4f22-9d9a-42b67408e039"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1d79bdc9-250d-476c-9377-3ff6574b0bce",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "56",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Demo@1234\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "1cfafba4-33bb-4309-8d5b-7006d0f38f0e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "104"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"68-qASvgF0bBpxfDt4NCMo/B9jdGjE\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              111,
+              103,
+              105,
+              110,
+              32,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              102,
+              117,
+              108,
+              34,
+              44,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              50,
+              53,
+              101,
+              97,
+              57,
+              97,
+              56,
+              53,
+              57,
+              54,
+              56,
+              98,
+              54,
+              99,
+              97,
+              101,
+              52,
+              53,
+              101,
+              53,
+              48,
+              55,
+              99,
+              55,
+              51,
+              55,
+              99,
+              48,
+              100,
+              48,
+              54,
+              102,
+              57,
+              97,
+              52,
+              52,
+              53,
+              54,
+              52,
+              56,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              100,
+              101,
+              109,
+              111,
+              95,
+              117,
+              115,
+              101,
+              114,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 72,
+          "responseSize": 104
+        },
+        "id": "b7fb4999-9c32-4408-ad0f-5099f72b4b17",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response has a token",
+            "skipped": false
+          },
+          {
+            "assertion": "Username in response is demo_user",
+            "skipped": false
+          },
+          {
+            "assertion": "Response time is below 1000 ms",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e6feba50-8707-4391-98e5-6a97965837cc",
+          "length": 10,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "0da722d7-0a9d-4802-8c79-11aba47bc628"
+        },
+        "item": {
+          "id": "71da659b-341b-4aa4-9904-a93905179c63",
+          "name": "02 - Login with wrong password (negative)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Wrong@111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8552ec6f-4487-4886-8c13-eda783fed469",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Error message is returned', () => pm.expect(pm.response.json().error).to.include('Invalid username or password'));",
+                  "pm.test('No token in response', () => pm.expect(pm.response.json().token).to.be.undefined);"
+                ],
+                "_lastExecutionId": "1538da36-7a3a-4f97-897a-9709a48a360a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f8fc81f2-5c50-4dc1-af84-70fd2fa85045",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "56",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Wrong@111\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "f6c48882-1aff-42a3-8429-e52b0cd11463",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "60"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"3c-WtJR0T9WfmjRMQiJmAfsU2SYhNY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              32,
+              111,
+              114,
+              32,
+              112,
+              97,
+              115,
+              115,
+              119,
+              111,
+              114,
+              100,
+              32,
+              40,
+              50,
+              32,
+              97,
+              116,
+              116,
+              101,
+              109,
+              112,
+              116,
+              40,
+              115,
+              41,
+              32,
+              108,
+              101,
+              102,
+              116,
+              41,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 69,
+          "responseSize": 60
+        },
+        "id": "71da659b-341b-4aa4-9904-a93905179c63",
+        "assertions": [
+          {
+            "assertion": "Status code is 401",
+            "skipped": false
+          },
+          {
+            "assertion": "Error message is returned",
+            "skipped": false
+          },
+          {
+            "assertion": "No token in response",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "927eaafc-4f0a-4f84-b153-b061624ee8fa",
+          "length": 10,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "fde84f72-5141-435a-872a-325d2ae06516"
+        },
+        "item": {
+          "id": "de0c61c6-e078-48e8-a55c-6908dd2176c8",
+          "name": "03 - Get all tasks (GET)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cc47714f-d9cf-44fe-9189-a8c2c510ba4c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('tasks is an array and count matches', () => { pm.expect(json.tasks).to.be.an('array'); pm.expect(json.count).to.eql(json.tasks.length); });",
+                  "pm.test('Each task has id, title, priority, hours, dueDate, status', () => { json.tasks.forEach(t => pm.expect(t).to.have.all.keys('id','title','priority','hours','dueDate','status')); });"
+                ],
+                "_lastExecutionId": "6147bfca-02ac-4c99-ae8e-dc597d9b2784"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0c29ab68-2455-4757-a87d-416d43f9cc4b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c0357034-0064-4f1b-b983-aa123fa76364",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "805"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"325-4jPvqJepPvtlAomxmzq1hjBlVXM\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              55,
+              44,
+              34,
+              116,
+              97,
+              115,
+              107,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              53,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              70,
+              105,
+              120,
+              32,
+              98,
+              117,
+              103,
+              32,
+              105,
+              110,
+              32,
+              119,
+              101,
+              98,
+              32,
+              112,
+              114,
+              111,
+              106,
+              101,
+              99,
+              116,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              53,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              50,
+              52,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              68,
+              111,
+              110,
+              101,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              83,
+              117,
+              98,
+              109,
+              105,
+              116,
+              32,
+              68,
+              66,
+              32,
+              108,
+              97,
+              98,
+              32,
+              116,
+              97,
+              115,
+              107,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              50,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              50,
+              55,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              87,
+              114,
+              105,
+              116,
+              101,
+              32,
+              83,
+              81,
+              69,
+              32,
+              97,
+              115,
+              115,
+              105,
+              103,
+              110,
+              109,
+              101,
+              110,
+              116,
+              32,
+              114,
+              101,
+              112,
+              111,
+              114,
+              116,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              54,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              50,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              101,
+              112,
+              97,
+              114,
+              101,
+              32,
+              102,
+              111,
+              114,
+              32,
+              79,
+              83,
+              32,
+              113,
+              117,
+              105,
+              122,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              51,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              52,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              54,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              77,
+              97,
+              107,
+              101,
+              32,
+              49,
+              48,
+              48,
+              37,
+              32,
+              97,
+              116,
+              116,
+              101,
+              110,
+              100,
+              97,
+              110,
+              99,
+              101,
+              32,
+              115,
+              104,
+              101,
+              101,
+              116,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              76,
+              111,
+              119,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              54,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              66,
+              86,
+              65,
+              32,
+              104,
+              111,
+              117,
+              114,
+              115,
+              32,
+              49,
+              32,
+              116,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              54,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              97,
+              100,
+              32,
+              99,
+              104,
+              97,
+              112,
+              116,
+              101,
+              114,
+              32,
+              55,
+              32,
+              111,
+              102,
+              32,
+              83,
+              69,
+              32,
+              98,
+              111,
+              111,
+              107,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              76,
+              111,
+              119,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              52,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              57,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 805
+        },
+        "id": "de0c61c6-e078-48e8-a55c-6908dd2176c8",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "tasks is an array and count matches",
+            "skipped": false
+          },
+          {
+            "assertion": "Each task has id, title, priority, hours, dueDate, status",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "05533444-d4b2-42bc-adba-41995025ff67",
+          "length": 10,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "c01cfb7c-6c43-4f61-a64d-7e0f292b7bb9"
+        },
+        "item": {
+          "id": "caf6f9a8-1173-4b06-9edd-e243f1feab0f",
+          "name": "04 - Create a new task (POST)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"API test task from Postman\",\n  \"priority\": \"Medium\",\n  \"hours\": 5,\n  \"dueDate\": \"{{dueDate}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1e4acf00-3818-446c-bd42-9a2ad3b954d7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('Title and hours saved correctly', () => { pm.expect(json.title).to.eql('API test task from Postman'); pm.expect(json.hours).to.eql(5); });",
+                  "pm.test('New task status is Pending', () => pm.expect(json.status).to.eql('Pending'));",
+                  "pm.collectionVariables.set('taskId', json.id);"
+                ],
+                "_lastExecutionId": "eb24e9a8-63aa-422f-b270-facd22a05bb3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e9b0ef5d-50b4-4ff3-8e13-71aba4d6fcf1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "108",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"API test task from Postman\",\n  \"priority\": \"Medium\",\n  \"hours\": 5,\n  \"dueDate\": \"2026-12-06\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "93f1b63a-b959-44d7-b853-ef62ada50c7f",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "118"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"76-TBKMbxBLX4YcOdyhwBhJYPL6CuY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              80,
+              73,
+              32,
+              116,
+              101,
+              115,
+              116,
+              32,
+              116,
+              97,
+              115,
+              107,
+              32,
+              102,
+              114,
+              111,
+              109,
+              32,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              53,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              54,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 118
+        },
+        "id": "caf6f9a8-1173-4b06-9edd-e243f1feab0f",
+        "assertions": [
+          {
+            "assertion": "Status code is 201 Created",
+            "skipped": false
+          },
+          {
+            "assertion": "Title and hours saved correctly",
+            "skipped": false
+          },
+          {
+            "assertion": "New task status is Pending",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "b47cb343-dc13-4044-ae88-1c9997ef4a64",
+          "length": 10,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "44f3d9df-1d71-453a-afe0-b2351ee3b930"
+        },
+        "item": {
+          "id": "071cfde8-112f-46da-8342-e6edad83fe41",
+          "name": "05 - Get the created task by id (GET)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "139648dd-52a9-4bc2-8e6c-881508e68be9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Correct task is returned', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('taskId'))));"
+                ],
+                "_lastExecutionId": "0a597297-f06d-43bc-88c8-8d338745f29b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks",
+              "10"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8cca5af4-e633-48a1-bc78-a4a1436ada93",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "f86ae16d-c641-432c-8e4c-616b1cbec5f3",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "118"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"76-TBKMbxBLX4YcOdyhwBhJYPL6CuY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              80,
+              73,
+              32,
+              116,
+              101,
+              115,
+              116,
+              32,
+              116,
+              97,
+              115,
+              107,
+              32,
+              102,
+              114,
+              111,
+              109,
+              32,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              53,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              54,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 118
+        },
+        "id": "071cfde8-112f-46da-8342-e6edad83fe41",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Correct task is returned",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ef1539b1-2540-44b0-9ae6-544b3ac0d3c8",
+          "length": 10,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "2727a92f-568a-4576-9699-0f7d0dd59b46"
+        },
+        "item": {
+          "id": "76e9ed46-7697-434c-b9fb-57b99e7f6c7d",
+          "name": "06 - Update the task (PUT)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"API test task - updated\",\n  \"priority\": \"High\",\n  \"hours\": 8,\n  \"dueDate\": \"{{dueDate}}\",\n  \"status\": \"Done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "01a60e79-a708-432f-b506-d6421974f030",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Priority changed to High and hours to 8', () => { pm.expect(json.priority).to.eql('High'); pm.expect(json.hours).to.eql(8); });",
+                  "pm.test('Status changed to Done', () => pm.expect(json.status).to.eql('Done'));"
+                ],
+                "_lastExecutionId": "4831b8ac-7225-43e2-a401-58105d3db1c8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks",
+              "10"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a96ddb15-f707-4d22-9d74-debe65c90add",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "123",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"API test task - updated\",\n  \"priority\": \"High\",\n  \"hours\": 8,\n  \"dueDate\": \"2026-12-06\",\n  \"status\": \"Done\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "77f3f423-eaea-4f9e-8199-1768132121cd",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "110"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"6e-l6Ov2DynklfHQuue9ezAaf6Oa6Y\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              80,
+              73,
+              32,
+              116,
+              101,
+              115,
+              116,
+              32,
+              116,
+              97,
+              115,
+              107,
+              32,
+              45,
+              32,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              56,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              54,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              68,
+              111,
+              110,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 110
+        },
+        "id": "76e9ed46-7697-434c-b9fb-57b99e7f6c7d",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Priority changed to High and hours to 8",
+            "skipped": false
+          },
+          {
+            "assertion": "Status changed to Done",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4f4ab6f9-81d6-496a-9f30-ae8e6a2efe2b",
+          "length": 10,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "98f80d49-c8c1-4c82-af0c-80eb9380cbb8"
+        },
+        "item": {
+          "id": "e6959876-97f6-4c6b-bd44-e7f1b5d0ccaa",
+          "name": "07 - Create task with invalid hours (negative)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Invalid hours task\",\n  \"priority\": \"Low\",\n  \"hours\": 0,\n  \"dueDate\": \"{{dueDate}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "94034652-3d70-4f0d-a5de-86658abd76b8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Validation error for hours', () => pm.expect(pm.response.json().errors).to.include('Estimated hours must be between 1 and 40'));"
+                ],
+                "_lastExecutionId": "de22907c-912d-4c98-b85e-9b02bcd7803a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "14783f4d-0e2e-4274-8d1f-83990c3f4882",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "97",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Invalid hours task\",\n  \"priority\": \"Low\",\n  \"hours\": 0,\n  \"dueDate\": \"2026-12-06\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "c4b13fc0-e619-470c-aba7-7752596835e7",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "55"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"37-g5L+g1Rv2FHPk3N5KVfQHKOp/zg\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              115,
+              34,
+              58,
+              91,
+              34,
+              69,
+              115,
+              116,
+              105,
+              109,
+              97,
+              116,
+              101,
+              100,
+              32,
+              104,
+              111,
+              117,
+              114,
+              115,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              98,
+              101,
+              116,
+              119,
+              101,
+              101,
+              110,
+              32,
+              49,
+              32,
+              97,
+              110,
+              100,
+              32,
+              52,
+              48,
+              34,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 55
+        },
+        "id": "e6959876-97f6-4c6b-bd44-e7f1b5d0ccaa",
+        "assertions": [
+          {
+            "assertion": "Status code is 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Validation error for hours",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a25b5083-b0df-46b5-9e25-f7a41906bada",
+          "length": 10,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "7042ec8e-2d08-4231-91ee-d10cd20a96b5"
+        },
+        "item": {
+          "id": "44bdbb4c-c6eb-405d-859a-bd695476377d",
+          "name": "08 - Delete the task (DELETE)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "02d5125d-3dcb-49a8-9288-aa24f3bc4c69",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Delete message returned', () => pm.expect(pm.response.json().message).to.eql('Task deleted'));"
+                ],
+                "_lastExecutionId": "816375ee-29c0-4f79-b520-90983329229a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks",
+              "10"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "dc6452a1-bf0f-45c3-85de-dbc14208fd85",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "21faf779-8ac2-4031-a24f-68cd9e166479",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "34"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"22-7i8h0IyUyYcuSkSD1rty7ax7Akw\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              84,
+              97,
+              115,
+              107,
+              32,
+              100,
+              101,
+              108,
+              101,
+              116,
+              101,
+              100,
+              34,
+              44,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 34
+        },
+        "id": "44bdbb4c-c6eb-405d-859a-bd695476377d",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Delete message returned",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "588e54bc-823f-4be3-962a-11cd80be9abe",
+          "length": 10,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "99cad6e4-bfc5-467c-9e75-27f6ee51c928"
+        },
+        "item": {
+          "id": "2aa406fd-ba2f-4e66-be84-8ee8afb100c2",
+          "name": "09 - Get deleted task (negative, expect 404)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9f85b604-aa97-4e9c-9751-dd3f6c96e1b5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error says Task not found', () => pm.expect(pm.response.json().error).to.eql('Task not found'));"
+                ],
+                "_lastExecutionId": "ac1c3633-dd4d-47f7-b4ff-900b3aa4ab08"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks",
+              "10"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer 25ea9a85968b6cae45e507c737c0d06f9a445648"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f0634a22-d6ea-4d1b-9832-9273d1ec3aed",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "33268a92-da14-4be7-ab18-abc4a4075019",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "26"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1a-D4dsL3U5Autp3bKNpxD/le70vNM\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              84,
+              97,
+              115,
+              107,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 26
+        },
+        "id": "2aa406fd-ba2f-4e66-be84-8ee8afb100c2",
+        "assertions": [
+          {
+            "assertion": "Status code is 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Error says Task not found",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2f8c1547-e08d-4f6b-b56c-8994edb80fd1",
+          "length": 10,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "30c0cb61-2812-4dcb-b735-5f90ace07be6"
+        },
+        "item": {
+          "id": "9acde237-832c-4f16-8466-17bf0e4c5860",
+          "name": "10 - Get tasks without token (negative, expect 401)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f21ea922-9fc2-40f9-9136-c2ebad0968ca",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Unauthorized error message', () => pm.expect(pm.response.json().error).to.include('Unauthorized'));"
+                ],
+                "_lastExecutionId": "744c399c-29c6-493c-83e5-a045fd392fe8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9b377bb6-1e02-4919-96ce-f103d49a80e1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "afc97798-a1ec-4af2-a9f2-8a7bb9150dfe",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "55"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"37-JZAw59h41TArKdhLIMflily4bnE\""
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 18:04:54 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              85,
+              110,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              105,
+              122,
+              101,
+              100,
+              46,
+              32,
+              80,
+              108,
+              101,
+              97,
+              115,
+              101,
+              32,
+              112,
+              114,
+              111,
+              118,
+              105,
+              100,
+              101,
+              32,
+              97,
+              32,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              116,
+              111,
+              107,
+              101,
+              110,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 55
+        },
+        "id": "9acde237-832c-4f16-8466-17bf0e4c5860",
+        "assertions": [
+          {
+            "assertion": "Status code is 401",
+            "skipped": false
+          },
+          {
+            "assertion": "Unauthorized error message",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1485
+    },
+    "failures": [],
+    "error": null
+  }
+}

@@ -1,0 +1,79 @@
+newman
+
+TaskTrack API Tests - Mehmood Khan (24P-3037)
+
+→ 01 - Login with valid credentials (POST)
+  POST http://127.0.0.1:5000/api/login [200 OK, 340B, 72ms]
+  ✓  Status code is 200
+  ✓  Response has a token
+  ✓  Username in response is demo_user
+  ✓  Response time is below 1000 ms
+
+→ 02 - Login with wrong password (negative)
+  POST http://127.0.0.1:5000/api/login [401 Unauthorized, 305B, 69ms]
+  ✓  Status code is 401
+  ✓  Error message is returned
+  ✓  No token in response
+
+→ 03 - Get all tasks (GET)
+  GET http://127.0.0.1:5000/api/tasks [200 OK, 1.04kB, 3ms]
+  ✓  Status code is 200
+  ✓  tasks is an array and count matches
+  ✓  Each task has id, title, priority, hours, dueDate, status
+
+→ 04 - Create a new task (POST)
+  POST http://127.0.0.1:5000/api/tasks [201 Created, 359B, 8ms]
+  ✓  Status code is 201 Created
+  ✓  Title and hours saved correctly
+  ✓  New task status is Pending
+
+→ 05 - Get the created task by id (GET)
+  GET http://127.0.0.1:5000/api/tasks/10 [200 OK, 354B, 3ms]
+  ✓  Status code is 200
+  ✓  Correct task is returned
+
+→ 06 - Update the task (PUT)
+  PUT http://127.0.0.1:5000/api/tasks/10 [200 OK, 346B, 6ms]
+  ✓  Status code is 200
+  ✓  Priority changed to High and hours to 8
+  ✓  Status changed to Done
+
+→ 07 - Create task with invalid hours (negative)
+  POST http://127.0.0.1:5000/api/tasks [400 Bad Request, 299B, 5ms]
+  ✓  Status code is 400
+  ✓  Validation error for hours
+
+→ 08 - Delete the task (DELETE)
+  DELETE http://127.0.0.1:5000/api/tasks/10 [200 OK, 269B, 11ms]
+  ✓  Status code is 200
+  ✓  Delete message returned
+
+→ 09 - Get deleted task (negative, expect 404)
+  GET http://127.0.0.1:5000/api/tasks/10 [404 Not Found, 268B, 5ms]
+  ✓  Status code is 404
+  ✓  Error says Task not found
+
+→ 10 - Get tasks without token (negative, expect 401)
+  GET http://127.0.0.1:5000/api/tasks [401 Unauthorized, 300B, 7ms]
+  ✓  Status code is 401
+  ✓  Unauthorized error message
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               26 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 441ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.49kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 3ms, max: 72ms, s.d.: 25ms] │
+└───────────────────────────────────────────────────────────────┘

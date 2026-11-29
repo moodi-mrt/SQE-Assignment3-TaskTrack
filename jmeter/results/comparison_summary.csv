@@ -1,0 +1,3 @@
+Users,Samples,Avg(ms),Min(ms),Median(ms),P90(ms),P95(ms),Max(ms),Throughput(req/s),Error%,Duration(s)
+5,1000,1.10,0,1,2,2,10,932.8,0.00,1.07
+20,4000,2.33,0,2,3,4,9,3065.1,0.00,1.30
