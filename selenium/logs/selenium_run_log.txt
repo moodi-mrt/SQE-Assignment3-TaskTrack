@@ -1,0 +1,46 @@
+[11/29/2026, 11:12:32 PM] Selenium run started on http://127.0.0.1:5000
+[11/29/2026, 11:12:33 PM] ===== Login tests started =====
+[11/29/2026, 11:12:33 PM] Screenshot saved: screenshots/TC-08_valid_login.png
+[11/29/2026, 11:12:33 PM] TC-08 => PASS | expected: Dashboard opens with "Welcome, demo_user" | actual: Dashboard opened, heading: Welcome, demo_user
+[11/29/2026, 11:12:34 PM] Screenshot saved: screenshots/TC-09_wrong_password.png
+[11/29/2026, 11:12:34 PM] TC-09 => PASS | expected: Stay on login page with "Invalid username or password" message | actual: Error shown: Invalid username or password (2 attempt(s) left)
+[11/29/2026, 11:12:34 PM] Screenshot saved: screenshots/TC-10_blank_fields.png
+[11/29/2026, 11:12:34 PM] TC-10 => PASS | expected: Message "Username and password are required" | actual: Error shown: Username and password are required
+[11/29/2026, 11:12:35 PM] Login tests finished: 3 passed, 0 failed
+[11/29/2026, 11:12:35 PM] ===== Add Task BVA tests started =====
+[11/29/2026, 11:12:36 PM] Screenshot saved: screenshots/TC-04_hours_0.png
+[11/29/2026, 11:12:36 PM] TC-04 => PASS | expected: Task not saved, error "Estimated hours must be between 1 and 40" | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:37 PM] Screenshot saved: screenshots/TC-05_hours_1.png
+[11/29/2026, 11:12:37 PM] TC-05 => PASS | expected: Task saved, "Task added successfully" shown | actual: Saved: Task added successfully
+[11/29/2026, 11:12:38 PM] Screenshot saved: screenshots/TC-06_hours_40.png
+[11/29/2026, 11:12:38 PM] TC-06 => FAIL | expected: Task saved, "Task added successfully" shown | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:38 PM] Screenshot saved: screenshots/TC-07_hours_41.png
+[11/29/2026, 11:12:38 PM] TC-07 => PASS | expected: Task not saved, error "Estimated hours must be between 1 and 40" | actual: Rejected: Estimated hours must be between 1 and 40
+[11/29/2026, 11:12:38 PM] Add Task BVA tests finished: 3 passed, 1 failed
+[11/29/2026, 11:12:39 PM] ===== Search (error guessing) tests started =====
+[11/29/2026, 11:12:40 PM] Screenshot saved: screenshots/TC-14_search_sql_injection.png
+[11/29/2026, 11:12:40 PM] TC-14 => PASS | expected: "No tasks found." and no server error | actual: No tasks found. (0 rows)
+[11/29/2026, 11:12:40 PM] Screenshot saved: screenshots/TC-15_search_percent.png
+[11/29/2026, 11:12:40 PM] TC-15 => FAIL | expected: Only 1 task shown: "Make 100% attendance sheet" | actual: 7 task(s) shown: Fix bug in web project | Submit DB lab task | Write SQE assignment report | Prepare for OS quiz | Make 100% attendance sheet | BVA hours 1 test | Read chapter 7 of SE book
+[11/29/2026, 11:12:40 PM] Search tests finished: 1 passed, 1 failed
+[11/29/2026, 11:12:40 PM] TOTAL: 9 test cases, 7 PASS, 2 FAIL
+[11/29/2026, 11:12:41 PM] ===== Task 3 execution of remaining test cases started =====
+[11/29/2026, 11:12:42 PM] Screenshot saved: screenshots/TC-01_register_valid.png
+[11/29/2026, 11:12:42 PM] TC-01 => PASS | expected: Account created, login page shows "Registration successful" | actual: Registration successful. Please login.
+[11/29/2026, 11:12:43 PM] Screenshot saved: screenshots/TC-02_register_short_username.png
+[11/29/2026, 11:12:43 PM] TC-02 => PASS | expected: Error "Username must be 4-15 characters..." | actual: Username must be 4-15 characters (letters, digits or _ only)
+[11/29/2026, 11:12:44 PM] Screenshot saved: screenshots/TC-03_register_special_chars.png
+[11/29/2026, 11:12:44 PM] TC-03 => PASS | expected: Error "Username must be 4-15 characters (letters, digits or _ only)" | actual: Username must be 4-15 characters (letters, digits or _ only)
+[11/29/2026, 11:12:44 PM] Screenshot saved: screenshots/TC-17_unknown_username.png
+[11/29/2026, 11:12:44 PM] TC-17 => PASS | expected: Error "Invalid username or password", stay on login page | actual: Invalid username or password
+[11/29/2026, 11:12:46 PM] Screenshot saved: screenshots/TC-11_account_locked.png
+[11/29/2026, 11:12:46 PM] TC-11 => PASS | expected: S0->S1->S2->Locked. 4th attempt with correct password still shows "Account is locked" | actual: Attempt 1: Invalid username or password (2 attempt(s) left) / Attempt 2: Invalid username or password (1 attempt(s) left) / Attempt 3: Account is locked after 3 failed attempts. Contact admin. / Attempt 4: Account is locked after 3 failed attempts. Contact admin.
+[11/29/2026, 11:12:47 PM] Screenshot saved: screenshots/TC-12_fail_then_success.png
+[11/29/2026, 11:12:47 PM] TC-12 => PASS | expected: S0->S1->Logged In, counter reset | actual: Attempt 1: Invalid username or password (2 attempt(s) left) / Attempt 2: Welcome, demo_user
+[11/29/2026, 11:12:48 PM] Screenshot saved: screenshots/TC-13_step1_task_added.png
+[11/29/2026, 11:12:49 PM] Screenshot saved: screenshots/TC-13_step2_marked_done.png
+[11/29/2026, 11:12:49 PM] Screenshot saved: screenshots/TC-13_step3_after_logout.png
+[11/29/2026, 11:12:49 PM] TC-13 => PASS | expected: Every step works and dashboard is not accessible after logout | actual: Add: Task added successfully / Search: 1 row(s) / Done: Task marked as done / Status now: Done / Delete: Task deleted successfully / Search again: No tasks found. / Open dashboard after logout: Please login first
+[11/29/2026, 11:12:51 PM] Screenshot saved: screenshots/TC-16_blank_title.png
+[11/29/2026, 11:12:51 PM] TC-16 => PASS | expected: Task not saved, error "Title must be 3-50 characters" | actual: Title must be 3-50 characters
+[11/29/2026, 11:12:51 PM] Task 3 remaining cases finished: 8 passed, 0 failed
