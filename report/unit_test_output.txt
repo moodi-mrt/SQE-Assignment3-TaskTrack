@@ -1,0 +1,14 @@
+✔ WB-01 Path 1: empty list, loop body never runs (2.84657ms)
+✔ WB-02 Path 2: one task with status Done (0.247674ms)
+✔ WB-03 Path 3: one pending task with due date in the past (overdue) (0.206857ms)
+✔ WB-04 Path 4: one pending future task, not High priority (0.200301ms)
+✔ WB-05 Path 5: one pending future task with High priority (urgent) (0.236819ms)
+✔ WB-06 Extra: task due today is not overdue (boundary) (4.030358ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.965829
