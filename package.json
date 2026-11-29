@@ -10,7 +10,7 @@
     "test:selenium": "node selenium/run_all.js",
     "test:api": "newman run postman/TaskTrack_API.postman_collection.json -e postman/TaskTrack_Local.postman_environment.json -r cli,json --reporter-json-export postman/results/newman_results.json"
   },
-  "author": "Mehmood Khan (24P-3037)",
+  "author": "Mehmood Khan (24P-3037), Muhammad Ali Sherazi (24P-3133)",
   "license": "MIT",
   "dependencies": {
     "ejs": "^7.0.2",

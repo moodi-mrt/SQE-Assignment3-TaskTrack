@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>SQE Assignment 3 - Testing Report - Mehmood Khan 24P-3037</title>
+<title>SQE Assignment 3 - Testing Report - Mehmood Khan 24P-3037, Muhammad Ali Sherazi 24P-3133</title>
 <style>
   @page { size: A4; margin: 2cm 2cm 2cm 2cm; }
   body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.45; color: #000; }
@@ -49,8 +49,9 @@
   <div class="ass">Assignment 3</div>
   <div class="sub">Testing Report of "TaskTrack" (Student Task Manager Web App)</div>
   <table>
-    <tr><td><b>Name:</b></td><td>Mehmood Khan</td></tr>
-    <tr><td><b>Registration No:</b></td><td>24P-3037</td></tr>
+    <tr><th style="border:none;background:none">Group Members</th><th style="border:none;background:none">Registration No</th></tr>
+    <tr><td>Mehmood Khan</td><td>24P-3037</td></tr>
+    <tr><td>Muhammad Ali Sherazi</td><td>24P-3133</td></tr>
     <tr><td><b>Section:</b></td><td>SE 5B</td></tr>
     <tr><td><b>Submission Date:</b></td><td>29 November 2026</td></tr>
   </table>
@@ -86,8 +87,8 @@
 <!-- ======================= 1. INTRODUCTION ======================= -->
 <div class="pb"></div>
 <h1>1. Introduction and Application Selection</h1>
-<p>For this assignment I made a small web application called <b>TaskTrack</b>. It is a simple task manager for students where a user can create an account, log in and keep track of assignments, quizzes and other tasks. I developed it myself so that I have full access to the source code, which was needed for white-box testing, and so I can run load tests on it locally without any permission issues.</p>
-<p>The assignment recommended Python Flask but it was not compulsory. I used <b>Node.js with Express</b> because I am more comfortable with JavaScript and the Selenium part of the assignment is also in JavaScript, so the whole project uses one language. The database is SQLite (built into Node.js) and pages are made with EJS templates.</p>
+<p>For this assignment we made a small web application called <b>TaskTrack</b>. It is a simple task manager for students where a user can create an account, log in and keep track of assignments, quizzes and other tasks. We developed it ourselves so that we have full access to the source code, which was needed for white-box testing, and so we can run load tests on it locally without any permission issues.</p>
+<p>The assignment recommended Python Flask but it was not compulsory. We used <b>Node.js with Express</b> because we are more comfortable with JavaScript and the Selenium part of the assignment is also in JavaScript, so the whole project uses one language. The database is SQLite (built into Node.js) and pages are made with EJS templates.</p>
 
 <h3>Features of TaskTrack</h3>
 <table>
@@ -139,7 +140,7 @@
   <li><b>Login (Decision Table):</b> the output depends on a combination of conditions (fields filled, user exists, account locked, password correct). A decision table makes sure every combination is covered.</li>
   <li><b>Account lock (State Transition):</b> the system remembers previous failed attempts, so the same input (correct password) gives different output depending on the state. This is exactly what state transition testing is for.</li>
   <li><b>Task workflow (Scenario-Based):</b> it is the main thing a real user does in this app, so it checks that the features work together end to end.</li>
-  <li><b>Search and task form (Error Guessing):</b> search boxes are a common place for bugs like SQL injection or special characters, so I used my experience to guess inputs that may break it.</li>
+  <li><b>Search and task form (Error Guessing):</b> search boxes are a common place for bugs like SQL injection or special characters, so we used our experience to guess inputs that may break it.</li>
 </ul>
 
 <h2>2.2 Equivalence Partitioning (Registration)</h2>
@@ -160,7 +161,7 @@
   <tr><td>Expected</td><td class="c">Reject</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Accept</td><td class="c">Reject</td></tr>
   <tr><td>Test case</td><td class="c">TC-04</td><td class="c">TC-05</td><td class="c">-</td><td class="c">-</td><td class="c">TC-06</td><td class="c">TC-07</td></tr>
 </table>
-<p>I selected the four most important values (just outside and exactly on both boundaries) as test cases TC-04 to TC-07. Values 2 and 39 are inside the range and are expected to behave the same as 1 and 40.</p>
+<p>We selected the four most important values (just outside and exactly on both boundaries) as test cases TC-04 to TC-07. Values 2 and 39 are inside the range and are expected to behave the same as 1 and 40.</p>
 
 <h2>2.4 Decision Table Testing (Login)</h2>
 <table>
@@ -205,7 +206,7 @@
 <p>This scenario is test case TC-13.</p>
 
 <h2>2.7 Error Guessing (Search and Add Task)</h2>
-<p>Based on common mistakes I have seen in web apps, I guessed these error-prone inputs:</p>
+<p>Based on common mistakes we have seen in web apps, we guessed these error-prone inputs:</p>
 <table>
   <tr><th>Guessed input</th><th>Why it may fail</th><th>Test case</th></tr>
   <tr><td><code>' OR '1'='1</code> in search</td><td>If the SQL query is made by joining strings, it may return all tasks or crash (SQL injection)</td><td>TC-14</td></tr>
@@ -241,7 +242,7 @@
 <div class="pb"></div>
 <h1>3. Task 2: Basic White-Box Testing</h1>
 <h2>3.1 Selected Function</h2>
-<p>I selected <code>summarizeTasks(tasks, today)</code> from <code>app/validators.js</code>. It is used on the dashboard to count Done, Pending, Overdue and Urgent tasks. It has one loop and three if conditions (one is nested), so it is good for CFG and path testing. Node numbers used in the CFG are written as comments.</p>
+<p>We selected <code>summarizeTasks(tasks, today)</code> from <code>app/validators.js</code>. It is used on the dashboard to count Done, Pending, Overdue and Urgent tasks. It has one loop and three if conditions (one is nested), so it is good for CFG and path testing. Node numbers used in the CFG are written as comments.</p>
 <pre>function summarizeTasks(tasks, today) {
   let done = 0, pending = 0, overdue = 0, urgent = 0;  // node 1
   for (const t of tasks) {                             // node 2  (loop condition)
@@ -281,13 +282,13 @@
   <tr><td>P4</td><td>1-2-3-5-7-8-10-2-11</td><td>[{status:'Pending', dueDate:'2026-12-05', priority:'Medium'}]</td><td>{done:0, pending:1, overdue:0, urgent:0}</td><td>WB-04</td><td class="pass">PASS</td></tr>
   <tr><td>P5</td><td>1-2-3-5-7-8-9-10-2-11</td><td>[{status:'Pending', dueDate:'2026-12-05', priority:'High'}]</td><td>{done:0, pending:1, overdue:0, urgent:1}</td><td>WB-05</td><td class="pass">PASS</td></tr>
 </table>
-<p>I also added one extra test (WB-06) where the due date is exactly today, to make sure a task due today is not counted as overdue (the condition uses <code>&lt;</code> not <code>&lt;=</code>). Note that WB-03 uses a High priority overdue task on purpose, to check that overdue tasks are not counted as urgent. The tests are written with the Node.js built-in test runner in <code>app/test/summarizeTasks.test.js</code> and run with <code>npm run test:unit</code>. All 6 passed.</p>
+<p>We also added one extra test (WB-06) where the due date is exactly today, to make sure a task due today is not counted as overdue (the condition uses <code>&lt;</code> not <code>&lt;=</code>). Note that WB-03 uses a High priority overdue task on purpose, to check that overdue tasks are not counted as urgent. The tests are written with the Node.js built-in test runner in <code>app/test/summarizeTasks.test.js</code> and run with <code>npm run test:unit</code>. All 6 passed.</p>
 <div class="fig"><img src="images/unit_tests.png" style="width:80%"><div class="cap">Figure 4: Output of white-box unit tests</div></div>
 
 <!-- ======================= TASK 3 ======================= -->
 <div class="pb"></div>
 <h1>4. Task 3: Test Execution and Defect Reporting</h1>
-<p>All 17 test cases from Task 1 were executed on 29 November 2026 in Google Chrome against a freshly reset database (<code>npm run reset</code>). To keep proper evidence I used Selenium to drive the browser and save a screenshot for every test case (<code>selenium/run_all.js</code> for the cases also used in Task 4, and <code>selenium/task3_other_cases.js</code> for the rest). The raw results are in <code>selenium/logs/selenium_results.csv</code> and screenshots in <code>selenium/screenshots/</code>.</p>
+<p>All 17 test cases from Task 1 were executed on 29 November 2026 in Google Chrome against a freshly reset database (<code>npm run reset</code>). To keep proper evidence we used Selenium to drive the browser and save a screenshot for every test case (<code>selenium/run_all.js</code> for the cases also used in Task 4, and <code>selenium/task3_other_cases.js</code> for the rest). The raw results are in <code>selenium/logs/selenium_results.csv</code> and screenshots in <code>selenium/screenshots/</code>.</p>
 
 <h2>4.1 Test Execution Report</h2>
 <table class="small">
@@ -351,7 +352,7 @@
 <!-- ======================= TASK 4 ======================= -->
 <div class="pb"></div>
 <h1>5. Task 4: Selenium Web Automation</h1>
-<p>I automated <b>9 test cases</b> from Task 1 using <b>Selenium WebDriver with JavaScript</b> (selenium-webdriver package, Chrome). The scripts are plain Node.js scripts in the <code>selenium/</code> folder:</p>
+<p>We automated <b>9 test cases</b> from Task 1 using <b>Selenium WebDriver with JavaScript</b> (selenium-webdriver package, Chrome). The scripts are plain Node.js scripts in the <code>selenium/</code> folder:</p>
 <table>
   <tr><th style="width:26%">File</th><th>What it does</th><th style="width:22%">Test cases</th></tr>
   <tr><td><code>helpers.js</code></td><td>Common functions: create Chrome driver, explicit wait helper, type text, login, set date, write log + CSV result, take screenshot</td><td>-</td></tr>
@@ -363,7 +364,7 @@
 
 <h3>How each requirement is covered</h3>
 <table>
-  <tr><th style="width:28%">Requirement</th><th>How it is done in my scripts</th></tr>
+  <tr><th style="width:28%">Requirement</th><th>How it is done in our scripts</th></tr>
   <tr><td>Browser navigation and element interaction</td><td><code>driver.get()</code> to open pages, <code>findElement(By.id(...)).click()</code>, <code>sendKeys()</code> for typing, selecting dropdown option, clicking Logout link, setting the date input.</td></tr>
   <tr><td>Positive and negative testing</td><td>Positive: TC-08 (valid login), TC-05 (hours = 1). Negative: TC-09, TC-10, TC-04, TC-07, TC-14.</td></tr>
   <tr><td>Verification of expected results</td><td>Each test reads the real text from the page (welcome heading, error message, success message, table rows) and compares it with the expected value. The URL is also checked (for example wrong password must not open /dashboard). PASS/FAIL is decided by these checks, not just by clicking.</td></tr>
@@ -395,7 +396,7 @@ async function waitFor(driver, locator) {
 <!-- ======================= TASK 5 ======================= -->
 <div class="pb"></div>
 <h1>6. Task 5: API Testing Using Postman</h1>
-<p>I made a Postman collection with <b>10 requests</b> for the TaskTrack REST API. It uses an environment variable <code>{{baseUrl}}</code> = http://127.0.0.1:5000. The login request saves the token into a collection variable, and the create request saves the new task id, so the next requests (GET by id, PUT, DELETE) use that id automatically. A collection pre-request script sets the due date to today + 7 days so the test does not fail on a later date.</p>
+<p>We made a Postman collection with <b>10 requests</b> for the TaskTrack REST API. It uses an environment variable <code>{{baseUrl}}</code> = http://127.0.0.1:5000. The login request saves the token into a collection variable, and the create request saves the new task id, so the next requests (GET by id, PUT, DELETE) use that id automatically. A collection pre-request script sets the due date to today + 7 days so the test does not fail on a later date.</p>
 <table class="small">
   <tr><th style="width:4%">#</th><th style="width:9%">Method</th><th style="width:20%">Endpoint</th><th style="width:9%">Type</th><th style="width:10%">Expected Status</th><th>Assertions (response fields validated)</th></tr>
   <tr><td>1</td><td>POST</td><td>/api/login</td><td>Positive</td><td>200</td><td>token is a 40 char string, username = demo_user, response time &lt; 1000 ms</td></tr>
@@ -431,7 +432,7 @@ pm.collectionVariables.set('taskId', json.id);</pre>
 <!-- ======================= TASK 6 ======================= -->
 <div class="pb"></div>
 <h1>7. Task 6: Performance Testing Using JMeter</h1>
-<p>I load tested the <b>GET /api/tasks</b> endpoint because it is the most used endpoint (the dashboard and the API both list tasks) and it reads from the database. The test was done only on my local deployment (127.0.0.1).</p>
+<p>We load tested the <b>GET /api/tasks</b> endpoint because it is the most used endpoint (the dashboard and the API both list tasks) and it reads from the database. The test was done only on our local deployment (127.0.0.1).</p>
 
 <h2>7.1 Test Plan Configuration</h2>
 <p>File: <code>jmeter/TaskTrack_GET_Tasks_Load_Test.jmx</code></p>
@@ -453,10 +454,10 @@ pm.collectionVariables.set('taskId', json.id);</pre>
   <tr><td>Command</td><td colspan="2"><code>jmeter -n -t jmeter/TaskTrack_GET_Tasks_Load_Test.jmx -Jusers=5 (or 20) -l results/run_N_users.jtl -e -o results/run_N_users_dashboard</code></td></tr>
 </table>
 <p>Only the number of users was changed between the two runs. The database was reset and the app restarted before running, so the data (6 tasks for demo_user) was the same for both runs.</p>
-<p><i>Note:</i> In my first try I used a 5 s ramp-up with 20 loops, but each user finished its 20 requests in less than 0.1 s, so the users were not really running at the same time. I changed it to 1 s ramp-up and 200 loops so that the users overlap and the test actually measures concurrent load.</p>
+<p><i>Note:</i> In our first try we used a 5 s ramp-up with 20 loops, but each user finished its 20 requests in less than 0.1 s, so the users were not really running at the same time. We changed it to 1 s ramp-up and 200 loops so that the users overlap and the test actually measures concurrent load.</p>
 
 <h2>7.2 Results</h2>
-<p>The values below are only for the GET /api/tasks sampler (the single setUp login request is not included). I calculated them from the .jtl files with <code>jmeter/summarize_results.js</code> and they match the JMeter HTML dashboard.</p>
+<p>The values below are only for the GET /api/tasks sampler (the single setUp login request is not included). We calculated them from the .jtl files with <code>jmeter/summarize_results.js</code> and they match the JMeter HTML dashboard.</p>
 <table>
   <tr><th>Users</th><th class="c">Samples</th><th class="c">Average (ms)</th><th class="c">Median (ms)</th><th class="c">90% (ms)</th><th class="c">95% (ms)</th><th class="c">Max (ms)</th><th class="c">Throughput (req/s)</th><th class="c">Error %</th></tr>
   <tr><td>5</td><td class="c">1000</td><td class="c">1.10</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">10</td><td class="c">932.8</td><td class="c">0.00%</td></tr>
@@ -478,7 +479,7 @@ pm.collectionVariables.set('taskId', json.id);</pre>
 <div class="pb"></div>
 <h1>8. Task 7: Collaboration Using Git and GitHub</h1>
 <p><b>Repository link:</b> <span id="repo-link"><a href="https://github.com/moodi-mrt/SQE-Assignment3-TaskTrack">https://github.com/moodi-mrt/SQE-Assignment3-TaskTrack</a></span></p>
-<p>I did this assignment individually, so all commits are mine. I still followed the normal team workflow: the <code>main</code> branch has the application, and each part of the testing work was done on a separate <b>feature branch</b> and merged into main through a <b>pull request</b>.</p>
+<p>This assignment was done by a group of two (Mehmood Khan and Muhammad Ali Sherazi). We followed a normal team workflow: the <code>main</code> branch has the application, and each part of the testing work was done on a separate <b>feature branch</b> and merged into main through a <b>pull request</b>.</p>
 <table>
   <tr><th style="width:32%">Branch</th><th>Content</th><th style="width:22%">Merged via</th></tr>
   <tr><td><code>main</code></td><td>TaskTrack application, white-box unit tests, README</td><td>-</td></tr>
@@ -513,7 +514,7 @@ f8617a6  29-11-2026 23:16  Add README with setup and run instructions
   <tr><td>JMeter</td><td>GET /api/tasks with 5 and 20 users: average response time 1.10 ms &rarr; 2.33 ms, throughput 932.8 &rarr; 3065.1 req/s, 0% errors in both runs. No performance problem at this load.</td></tr>
 </table>
 <h3>Overall assessment of application quality</h3>
-<p>Overall TaskTrack is in a good condition for a small application. The main features (registration, login with account lock, task add/edit/delete, search, API) all work as required, the security related checks passed (SQL injection text did not work, the account lock cannot be bypassed with the correct password, pages and API cannot be used without login or token) and the API is fast and stable under the tested load. The two defects found are both input-handling problems: one is a boundary mistake and the other is missing escaping of special characters in search. They do not crash the app, but BUG-01 should be fixed before release because it blocks valid user input and the error message confuses the user. I would also recommend adding unit tests for <code>validateTask()</code> at the boundary values, so this type of off-by-one mistake is caught early next time.</p>
+<p>Overall TaskTrack is in a good condition for a small application. The main features (registration, login with account lock, task add/edit/delete, search, API) all work as required, the security related checks passed (SQL injection text did not work, the account lock cannot be bypassed with the correct password, pages and API cannot be used without login or token) and the API is fast and stable under the tested load. The two defects found are both input-handling problems: one is a boundary mistake and the other is missing escaping of special characters in search. They do not crash the app, but BUG-01 should be fixed before release because it blocks valid user input and the error message confuses the user. We would also recommend adding unit tests for <code>validateTask()</code> at the boundary values, so this type of off-by-one mistake is caught early next time.</p>
 
 </body>
 </html>
